@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diario de Campaña D&D by XiaoKun169</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <h1>Diario de Campaña D&D</h1>
+  <p class="subtitle">Personajes, equipo, monedas y estadísticas</p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="personajes" onclick="cambiarTab('personajes')">Personajes</button>
+    <button class="tab" data-tab="estadisticas" onclick="cambiarTab('estadisticas')">Estadísticas</button>
+    <button class="tab" data-tab="datos" onclick="cambiarTab('datos')">Datos</button>
+  </div>
+
+  <!-- ============ PERSONAJES ============ -->
+  <div id="tab-personajes">
+    <div id="vista-lista">
+      <div class="actions">
+        <button class="btn-gold" onclick="nuevoPersonaje()">+ Nuevo personaje</button>
+        <button class="btn-ghost" onclick="cargarEjemplo()">Cargar Personaje de Ejemplo (Kaelen)</button>
+      </div>
+      <div class="card">
+        <h2>Mis personajes</h2>
+        <div id="lista-personajes" class="char-grid"></div>
+      </div>
+    </div>
+
+    <div id="vista-detalle" class="hidden">
+      <div class="actions">
+        <button class="btn-ghost" onclick="volverLista()">← Volver</button>
+        <button class="btn-red" onclick="borrarPersonajeActual()">Eliminar personaje</button>
+      </div>
+
+      <div class="card">
+        <div class="char-header">
+          <h2 id="det-nombre"></h2>
+        </div>
+        
+        <!-- DATOS BÁSICOS -->
+        <div class="row4" style="margin-top:10px">
+          <div>
+            <label>Nombre</label>
+            <input id="det-nombre-input" placeholder="Ej: Kaelen Tormenta" oninput="actualizarPersonaje()">
+          </div>
+          <div>
+            <label>Clase</label>
+            <input id="det-clase" placeholder="Ej: Pícaro Arcano" oninput="actualizarPersonaje()">
+          </div>
+          <div>
+            <label>Nivel</label>
+            <input id="det-nivel" type="number" min="1" max="20" placeholder="1-20" oninput="actualizarPersonaje()">
+          </div>
+          <div>
+            <label>Raza</label>
+            <input id="det-raza" placeholder="Ej: Semielfo" oninput="actualizarPersonaje()">
+          </div>
+        </div>
+        <div class="row4" style="margin-top:6px">
+          <div>
+            <label>Puntos de vida (HP)</label>
+            <input id="det-hp" placeholder="Ej: 32/40" oninput="actualizarPersonaje()">
+          </div>
+          <div>
+            <label>CA (Armadura)</label>
+            <input id="det-ca" placeholder="Ej: 16" oninput="actualizarPersonaje()">
+          </div>
+          <div>
+            <label>Iniciativa</label>
+            <input id="det-iniciativa" placeholder="Ej: +3" oninput="actualizarPersonaje()">
+          </div>
+          <div>
+            <label>Bonif. Competencia</label>
+            <input id="det-prof" placeholder="Ej: +2" oninput="actualizarPersonaje()">
+          </div>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <div>
+            <label>Notas / Trasfondo</label>
+            <input id="det-notas" placeholder="Ej: Criminal, busca redención..." oninput="actualizarPersonaje()">
+          </div>
+          <div>
+            <label>Alineamiento</label>
+            <input id="det-alineamiento" placeholder="Ej: Neutral" oninput="actualizarPersonaje()">
+          </div>
+        </div>
+
+        <!-- ATRIBUTOS Y SALVACIONES -->
+        <div class="detail-section">
+          <h3>Atributos y Tiradas de Salvación</h3>
+          <div class="stats-grid">
+            <div class="stat-box"><label>Fuerza</label><input id="det-str" placeholder="11" oninput="actualizarPersonaje()"></div>
+            <div class="stat-box"><label>Destreza</label><input id="det-dex" placeholder="15" oninput="actualizarPersonaje()"></div>
+            <div class="stat-box"><label>Constitución</label><input id="det-con" placeholder="12" oninput="actualizarPersonaje()"></div>
+            <div class="stat-box"><label>Inteligencia</label><input id="det-int" placeholder="13" oninput="actualizarPersonaje()"></div>
+            <div class="stat-box"><label>Sabiduría</label><input id="det-wis" placeholder="5" oninput="actualizarPersonaje()"></div>
+            <div class="stat-box"><label>Carisma</label><input id="det-cha" placeholder="17" oninput="actualizarPersonaje()"></div>
+          </div>
+          <div class="row3">
+            <div><label>Salvación Fuerza</label><input id="det-sav-str" placeholder="+0" oninput="actualizarPersonaje()"></div>
+            <div><label>Salvación Destreza</label><input id="det-sav-dex" placeholder="+4" oninput="actualizarPersonaje()"></div>
+            <div><label>Salvación Constitución</label><input id="det-sav-con" placeholder="+1" oninput="actualizarPersonaje()"></div>
+            <div><label>Salvación Inteligencia</label><input id="det-sav-int" placeholder="+3" oninput="actualizarPersonaje()"></div>
+            <div><label>Salvación Sabiduría</label><input id="det-sav-wis" placeholder="-3" oninput="actualizarPersonaje()"></div>
+            <div><label>Salvación Carisma</label><input id="det-sav-cha" placeholder="+3" oninput="actualizarPersonaje()"></div>
+          </div>
+        </div>
+
+        <!-- HABILIDADES (SKILLS) -->
+        <div class="detail-section">
+          <h3>Habilidades (Skills)</h3>
+          <div class="skills-grid">
+            <div class="skill-item"><label>Acrobacias (Des)</label><input id="det-skill-acro" placeholder="+4" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Trato con Animales (Sab)</label><input id="det-skill-anim" placeholder="-2" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Arcanos (Int)</label><input id="det-skill-arc" placeholder="+2" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Atletismo (Fue)</label><input id="det-skill-ath" placeholder="+1" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Engaño (Car)</label><input id="det-skill-dec" placeholder="+5" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Historia (Int)</label><input id="det-skill-his" placeholder="+2" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Perspicacia (Sab)</label><input id="det-skill-ins" placeholder="-2" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Intimidación (Car)</label><input id="det-skill-inti" placeholder="+3" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Investigación (Int)</label><input id="det-skill-inv" placeholder="+2" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Medicina (Sab)</label><input id="det-skill-med" placeholder="-2" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Naturaleza (Int)</label><input id="det-skill-nat" placeholder="+2" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Percepción (Sab)</label><input id="det-skill-per" placeholder="-2" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Actuación (Car)</label><input id="det-skill-act" placeholder="+3" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Persuasión (Car)</label><input id="det-skill-pers" placeholder="+5" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Religión (Int)</label><input id="det-skill-rel" placeholder="+2" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Juego de Manos (Des)</label><input id="det-skill-sle" placeholder="+4" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Sigilo (Des)</label><input id="det-skill-ste" placeholder="+6" oninput="actualizarPersonaje()"></div>
+            <div class="skill-item"><label>Supervivencia (Sab)</label><input id="det-skill-sur" placeholder="-2" oninput="actualizarPersonaje()"></div>
+          </div>
+        </div>
+
+        <!-- VELOCIDAD, SENTIDOS Y CONDICIONES -->
+        <div class="detail-section">
+          <h3>Velocidad, Sentidos y Condiciones</h3>
+          <div class="row4">
+            <div><label>Velocidad</label><input id="det-speed" placeholder="Ej: 30ft." oninput="actualizarPersonaje()"></div>
+            <div><label>Vuelo (Fly)</label><input id="det-fly" placeholder="Ej: 30ft." oninput="actualizarPersonaje()"></div>
+            <div><label>Trepar (Climb)</label><input id="det-climb" placeholder="Ej: 20ft." oninput="actualizarPersonaje()"></div>
+            <div><label>Nadar (Swim)</label><input id="det-swim" placeholder="Ej: 30ft." oninput="actualizarPersonaje()"></div>
+          </div>
+          <div class="row4" style="margin-top:6px">
+            <div><label>Visión</label><input id="det-vision" placeholder="Ej: Visión en la oscuridad 60ft" oninput="actualizarPersonaje()"></div>
+            <div><label>Percepción Pasiva</label><input id="det-percepcion" placeholder="Ej: 12" oninput="actualizarPersonaje()"></div>
+            <div><label>Inspiración</label><input id="det-inspiracion" placeholder="Ej: Sí / No" oninput="actualizarPersonaje()"></div>
+            <div><label>Agotamiento</label><input id="det-agotamiento" placeholder="Ej: 0" oninput="actualizarPersonaje()"></div>
+          </div>
+          <div class="row" style="margin-top:6px">
+            <div><label>Condiciones</label><input id="det-condiciones" placeholder="Ej: Envenenado, Cegado" oninput="actualizarPersonaje()"></div>
+            <div><label>Otros sentidos</label><input id="det-sentidos" placeholder="Ej: Percepción pasiva 7" oninput="actualizarPersonaje()"></div>
+          </div>
+        </div>
+
+        <!-- RASGOS Y ATRIBUTOS -->
+        <div class="detail-section">
+          <h3>Rasgos y Atributos (Features & Traits)</h3>
+          <div class="row">
+            <div>
+              <label>Rasgos de Clase</label>
+              <textarea id="det-rasgos" placeholder="Ej: Ataque Furtivo (2d6), Acción Astuta, Mano de Mago Legendaria..." oninput="actualizarPersonaje()"></textarea>
+            </div>
+            <div>
+              <label>Competencias e Idiomas</label>
+              <textarea id="det-competencias" placeholder="Ej: Armaduras ligeras, Armas simples, Herramientas de ladrón. Idiomas: Común, Élfico, Jerga de Ladrones" oninput="actualizarPersonaje()"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALIADOS Y GRUPOS -->
+        <div class="detail-section">
+          <h3>Aliados y Grupos</h3>
+          <div class="row">
+            <div><label>Aliados</label><input id="det-aliados" placeholder="Ej: Lady Seraphine, El Gremio de Ladrones" oninput="actualizarPersonaje()"></div>
+            <div><label>Grupos / Facciones</label><input id="det-grupos" placeholder="Ej: Los Arcanos, La Guardia" oninput="actualizarPersonaje()"></div>
+          </div>
+        </div>
+
+        <!-- DINERO -->
+        <div class="detail-section">
+          <h3>Dinero</h3>
+          <div class="row3">
+            <div><label>Platino (mpl)</label><input id="det-platino" type="number" min="0" placeholder="0" oninput="actualizarPersonaje()"></div>
+            <div><label>Oro (mo)</label><input id="det-oro" type="number" min="0" placeholder="0" oninput="actualizarPersonaje()"></div>
+            <div><label>Plata (mp)</label><input id="det-plata" type="number" min="0" placeholder="0" oninput="actualizarPersonaje()"></div>
+          </div>
+          <div class="stats-note">Equivalencia: 100 mp = 10 mo = 1 mpl</div>
+        </div>
+
+        <!-- SIMBOLOS Y MARCAS -->
+        <div class="detail-section">
+          <h3>Símbolos y Marcas</h3>
+          <ul id="lista-marcas" class="item-list"></ul>
+          <div class="add-inline">
+            <div class="field-mini" style="flex:1">
+              <label>Icono</label>
+              <select id="marca-icono">
+                <option value="⚔️">⚔️ Militar</option>
+                <option value="🗡️">🗡️ Asesino</option>
+                <option value="🏹">🏹 Cazador</option>
+                <option value="🛡️">🛡️ Guardia</option>
+                <option value="👑">👑 Nobleza</option>
+                <option value="🏴‍☠️">🏴‍☠️ Pirata</option>
+                <option value="🔥">🔥 Caos</option>
+                <option value="🐉">🐉 Dragón</option>
+                <option value="🦇">🦇 Vampiro</option>
+                <option value="⛓️">⛓️ Esclavo</option>
+                <option value="🎭">🎭 Gremio</option>
+                <option value="🌟">🌟 Héroe</option>
+                <option value="💀">💀 Culto</option>
+                <option value="🌿">🌿 Druida</option>
+                <option value="💎">💎 Comerciante</option>
+                <option value="⚓">⚓ Marino</option>
+                <option value="🏹">🏹 Explorador</option>
+                <option value="🔮">🔮 Mágico</option>
+              </select>
+            </div>
+            <div class="field-mini" style="flex:2">
+              <label>Nombre del Símbolo (Personalizado)</label>
+              <input id="marca-nombre" placeholder="Ej: Tatuaje del Gremio, Marca de la Rosa...">
+            </div>
+            <div class="field-mini desc-field">
+              <label>Descripción / Procedencia</label>
+              <input id="marca-desc" placeholder="Ej: Tatuaje en el brazo derecho">
+            </div>
+            <button class="btn-blue btn-sm" onclick="agregarItem('marcas')">Añadir</button>
+          </div>
+        </div>
+
+        <!-- INVENTARIO -->
+        <div class="detail-section">
+          <h3>Inventario <span class="total-peso" id="total-peso">Peso total: 0 kg / 0 lb</span></h3>
+          <ul id="lista-inventario" class="item-list"></ul>
+          <div class="add-inline">
+            <div class="field-mini" style="flex:2"><label>Objeto</label><input id="inv-nombre" placeholder="Ej: Cuerda (15 m)"></div>
+            <div class="field-mini narrow"><label>Cant.</label><input id="inv-cant" type="number" min="1" value="1"></div>
+            <div class="field-mini narrow"><label>Peso (kg)</label><input id="inv-peso" type="number" min="0" step="0.1" placeholder="0.0"></div>
+            <div class="field-mini desc-field"><label>Descripción</label><input id="inv-desc" placeholder="Opcional"></div>
+            <button class="btn-blue btn-sm" onclick="agregarItem('inventario')">Añadir</button>
+          </div>
+        </div>
+
+        <!-- ARMAS -->
+        <div class="detail-section">
+          <h3>Armas</h3>
+          <ul id="lista-armas" class="item-list"></ul>
+          <div class="add-inline">
+            <div class="field-mini" style="flex:1.5"><label>Arma</label><input id="arma-nombre" placeholder="Ej: Espada corta"></div>
+            <div class="field-mini narrow"><label>Daño</label><input id="arma-dano" placeholder="Ej: 1d6+3"></div>
+            <div class="field-mini narrow"><label>Rango</label><input id="arma-rango" placeholder="Ej: Cuerpo"></div>
+            <div class="field-mini narrow"><label>Tipo</label><input id="arma-tipo" placeholder="Ej: Cortante"></div>
+            <div class="field-mini narrow"><label>Bonif. Ataque</label><input id="arma-bonif" placeholder="Ej: +5"></div>
+            <div class="field-mini desc-field"><label>Desc.</label><input id="arma-desc" placeholder="Opcional"></div>
+            <button class="btn-blue btn-sm" onclick="agregarItem('armas')">Añadir</button>
+          </div>
+        </div>
+
+        <!-- HECHIZOS -->
+        <div class="detail-section">
+          <h3>Hechizos y Trucos</h3>
+          <div class="row4" style="margin-bottom:10px">
+            <div><label>Habilidad de Lanzamiento</label><input id="det-spell-abil" placeholder="Ej: Inteligencia" oninput="actualizarPersonaje()"></div>
+            <div><label>Bonif. Ataque de Conjuro</label><input id="det-spell-atk" placeholder="Ej: +5" oninput="actualizarPersonaje()"></div>
+            <div><label>CD de Salvación</label><input id="det-spell-dc" placeholder="Ej: 13" oninput="actualizarPersonaje()"></div>
+            <div><label>Espacios de Conjuro</label><input id="det-spell-slots" placeholder="Ej: 2/2" oninput="actualizarPersonaje()"></div>
+          </div>
+          <ul id="lista-hechizos" class="item-list"></ul>
+          <div class="add-inline">
+            <div class="field-mini" style="flex:1.5"><label>Hechizo / Truco</label><input id="hechizo-nombre" placeholder="Ej: Mano de Mago"></div>
+            <div class="field-mini narrow"><label>Nivel</label><input id="hechizo-nivel" placeholder="Ej: 0"></div>
+            <div class="field-mini narrow"><label>Escuela</label><input id="hechizo-escuela" placeholder="Ej: Conjuración"></div>
+            <div class="field-mini narrow"><label>Tiempo</label><input id="hechizo-tiempo" placeholder="Ej: 1 acción"></div>
+            <div class="field-mini narrow"><label>Alcance</label><input id="hechizo-alcance" placeholder="Ej: 30 pies"></div>
+            <div class="field-mini narrow"><label>Duración</label><input id="hechizo-duracion" placeholder="Ej: 1 minuto"></div>
+            <div class="field-mini narrow"><label>Componentes</label><input id="hechizo-componentes" placeholder="Ej: V, S"></div>
+            <div class="field-mini desc-field"><label>Descripción</label><textarea id="hechizo-desc" placeholder="Efecto del conjuro..." rows="2"></textarea></div>
+            <button class="btn-blue btn-sm" onclick="agregarItem('hechizos')">Añadir</button>
+          </div>
+        </div>
+
+        <!-- REGISTRO DE DAÑO -->
+        <div class="detail-section">
+          <h3>Registro de Daño y Curación</h3>
+          <div class="row2" style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+            <div><label>Daño Realizado Total</label><input id="det-dano-hecho" type="number" min="0" readonly style="font-weight:bold; font-size:1.1rem; color:var(--gold)"></div>
+            <div><label>Daño Recibido Total</label><input id="det-dano-recibido" type="number" min="0" readonly style="font-weight:bold; font-size:1.1rem; color:var(--red)"></div>
+          </div>
+          
+          <div class="add-inline" style="margin-top:10px; border-top:none">
+            <div class="field-mini">
+              <label>Tipo</label>
+              <select id="log-tipo">
+                <option value="hecho">Daño Realizado</option>
+                <option value="recibido">Daño Recibido</option>
+                <option value="curado">Curación</option>
+              </select>
+            </div>
+            <div class="field-mini narrow"><label>Cantidad</label><input id="log-cantidad" type="number" min="1" placeholder="0"></div>
+            <div class="field-mini" style="flex:2"><label>Motivo / Nota</label><input id="log-nota" placeholder="Ej: Ataque furtivo, Poción..."></div>
+            <button class="btn-gold btn-sm" onclick="agregarLog()">Registrar</button>
+          </div>
+          
+          <ul id="lista-log" class="log-list" style="margin-top:10px"></ul>
+        </div>
+
+        <div class="footer"><span id="saved"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ESTADÍSTICAS ============ -->
+  <div id="tab-estadisticas" class="hidden">
+    <div class="card">
+      <h2>Tabla comparativa de personajes</h2>
+      <div id="tabla-stats"></div>
+      <div class="stats-note">
+        El "Total en mo" convierte todo el dinero a monedas de oro usando 1 mpl = 10 mo · 1 mo = 10 mp.
+        Los rankings (1º, 2º, 3º) se calculan por columna.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DATOS ============ -->
+  <div id="tab-datos" class="hidden">
+    <div class="card">
+      <h2>Copia de seguridad</h2>
+      <p style="color:var(--muted); font-size:.85rem">
+        Exporta todo a un archivo JSON para guardarlo o pasarlo a otro dispositivo.
+      </p>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn-ghost" onclick="exportar()">Exportar JSON</button>
+        <label for="importFile" class="btn-ghost">Importar JSON</label>
+        <input type="file" id="importFile" accept=".json,application/json" class="import-input" onchange="importar(event)">
+        <button class="btn-red" onclick="borrarTodo()">Borrar todos los datos</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Botón de tema abajo a la izquierda -->
+<button class="theme-toggle" onclick="toggleTema()" title="Cambiar tema" id="theme-btn">
+  <svg id="icon-sun" class="icon" viewBox="0 0 24 24" width="22" height="22" fill="#fff">
+    <circle cx="12" cy="12" r="4"/>
+    <g stroke="#fff" stroke-width="2" stroke-linecap="round">
+      <line x1="12" y1="1"  x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/>
+      <line x1="1"  y1="12" x2="4"  y2="12"/><line x1="20" y1="12" x2="23" y2="12"/>
+      <line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/>
+      <line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/>
+    </g>
+  </svg>
+  <svg id="icon-moon" class="icon" viewBox="0 0 24 24" width="22" height="22" fill="#000" style="display:none">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
