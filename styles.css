@@ -54,7 +54,6 @@ textarea{resize:vertical; min-height:50px}
 .row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px}
 .row4{display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px}
-.row6{display:grid; grid-template-columns:repeat(6,1fr); gap:6px}
 
 button{
   cursor:pointer; border:none; border-radius:5px; padding:7px 14px;
@@ -76,8 +75,6 @@ button{
 .actions{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:center}
 .footer{display:flex; align-items:center; gap:10px; margin-top:8px}
 #saved{color:var(--green); font-size:.8rem; margin-left:auto}
-
-.import-input{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none;}
 
 .char-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px}
 .char-card{
@@ -102,10 +99,11 @@ button{
 }
 .detail-section h3 .total-peso{font-size:.78rem; color:var(--muted); font-family:'Segoe UI',sans-serif; font-weight:400}
 
-.stats-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:10px; }
-.stat-box { background:var(--panel2); border:1px solid var(--border); border-radius:6px; padding:8px; text-align:center; }
-.stat-box label { margin:0 0 4px; font-size:.7rem; text-transform:uppercase; letter-spacing:.5px; }
+.stats-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:8px; margin-bottom:10px; }
+.stat-box { background:var(--panel2); border:1px solid var(--border); border-radius:6px; padding:6px; text-align:center; }
+.stat-box label { margin:0 0 2px; font-size:.7rem; text-transform:uppercase; letter-spacing:.5px; }
 .stat-box input { text-align:center; padding:4px; font-size:1.1rem; font-weight:bold; }
+.stat-box .sub { font-size:.9rem; color:var(--gold); font-weight:bold; margin-top:2px; display:block; }
 
 .item-list{list-style:none; margin:0; padding:0}
 .item-list li{
@@ -138,7 +136,7 @@ button{
 .log-list .btn-del-log { background:transparent; color:var(--muted); border:none; cursor:pointer; font-size:.9rem; padding:0 4px; }
 .log-list .btn-del-log:hover { color:var(--red); }
 
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .skill-item { display: flex; align-items: center; justify-content: space-between; background: var(--panel2); border: 1px solid var(--border); border-radius: 5px; padding: 4px 8px; }
 .skill-item label { margin: 0; font-size: 0.8rem; color: var(--text); flex: 1; }
 .skill-item input { width: 50px; text-align: center; padding: 2px 4px; font-size: 0.85rem; }
@@ -168,7 +166,7 @@ button{
 @media (max-width:600px){
   body{padding:12px; padding-bottom:80px}
   .row3,.row4{grid-template-columns:1fr 1fr}
-  .stats-grid {grid-template-columns:repeat(2, 1fr);}
+  .stats-grid {grid-template-columns:repeat(3, 1fr);}
   .add-inline .narrow{flex:1 1 45%}
   .theme-toggle{bottom:14px; left:14px}
   .skills-grid { grid-template-columns: 1fr; }
