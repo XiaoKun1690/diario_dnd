@@ -30,8 +30,10 @@
     </div>
 
     <div id="vista-detalle" class="hidden">
+      <!-- BARRA DE ACCIONES DEL PERSONAJE (Solo Exportar y Volver) -->
       <div class="actions">
         <button class="btn-ghost" onclick="volverLista()">← Volver</button>
+        <button class="btn-ghost" onclick="exportarPersonajeIndividual()">Exportar este PJ</button>
         <button class="btn-red" onclick="borrarPersonajeActual()">Eliminar personaje</button>
       </div>
 
@@ -298,18 +300,37 @@
   <div id="tab-datos" class="hidden">
     <div class="card">
       <h2>Copia de seguridad</h2>
-      <p style="color:var(--muted); font-size:.85rem">
-        Exporta todo a un archivo JSON para guardarlo o pasarlo a otro dispositivo.
-      </p>
-      <div class="actions" style="margin-top:12px">
-        <button class="btn-ghost" onclick="exportar()">Exportar JSON</button>
-        
-        <!-- INPUT OCULTO Y LABEL ESTILIZADO -->
-        <label for="importFile" class="btn-ghost" style="cursor:pointer;">Importar JSON</label>
-        <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importar(event)">
-        
-        <button class="btn-red" onclick="borrarTodo()">Borrar todos los datos</button>
+      
+      <div class="detail-section" style="margin-top:0">
+        <h3>Campaña Completa</h3>
+        <p style="color:var(--muted); font-size:.85rem; margin-bottom:10px;">
+          Exporta o importa todos los personajes de tu campaña en un solo archivo.
+        </p>
+        <div class="actions" style="margin-top:0">
+          <button class="btn-ghost" onclick="exportar()">Exportar Campaña</button>
+          <label for="importFile" class="btn-ghost" style="cursor:pointer;" onclick="this.blur()">Importar Campaña</label>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importar(event)">
+        </div>
       </div>
+
+      <div class="detail-section">
+        <h3>Personaje Individual</h3>
+        <p style="color:var(--muted); font-size:.85rem; margin-bottom:10px;">
+          Importa un archivo `.json` de un solo personaje para añadirlo a tu lista actual.
+        </p>
+        <div class="actions" style="margin-top:0">
+          <label for="importPjFile" class="btn-ghost" style="cursor:pointer;" onclick="this.blur()">Importar un Personaje</label>
+          <input type="file" id="importPjFile" accept=".json,application/json" style="display:none;" onchange="importarPersonajeIndividual(event)">
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Zona de Peligro</h3>
+        <div class="actions" style="margin-top:0">
+          <button class="btn-red" onclick="borrarTodo()">Borrar todos los datos</button>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>

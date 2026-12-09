@@ -69,8 +69,21 @@ button{
   background:transparent; color:var(--muted); border:1px solid var(--border);
   display:inline-block; cursor:pointer; border-radius:5px; padding:7px 14px;
   font-weight:500; font-size:.85rem; transition:.15s; font-family:inherit; text-align:center;
+  user-select: none;
 }
 .btn-ghost:hover{color:var(--text); border-color:var(--gold); background:var(--panel2)}
+.btn-ghost:focus{outline:none; box-shadow:none;}
+
+/* Evita que el hover se quede pegado en los labels */
+label.btn-ghost:active, label.btn-ghost:focus {
+  background:transparent;
+  color:var(--muted);
+  border-color:var(--border);
+}
+label.btn-ghost:hover {
+  color:var(--text); border-color:var(--gold); background:var(--panel2);
+}
+
 .btn-sm{padding:4px 10px; font-size:.78rem}
 .actions{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:center}
 .footer{display:flex; align-items:center; gap:10px; margin-top:8px}

@@ -336,11 +336,110 @@ function renderEstadisticas(){
 }
 
 /* =========================================================
-   EXPORTAR / IMPORTAR / BORRAR
+   EXPORTAR / IMPORTAR / BORRAR (CAMPAÑA COMPLETA)
    ========================================================= */
 function exportar(){ const data = { personajes: getPersonajes(), exportado: new Date().toISOString() }; const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'campana_dnd_' + new Date().toISOString().slice(0,10) + '.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); }
-function importar(ev){ const file = ev.target.files[0]; if(!file){ return; } const reader = new FileReader(); reader.onload = e => { try { const data = JSON.parse(e.target.result); let persImport = null; if(Array.isArray(data)) persImport = data; else if(data && Array.isArray(data.personajes)) persImport = data.personajes; else if(data && data.id && data.nombre !== undefined) persImport = [data]; if(!persImport){ throw new Error('El archivo no tiene un formato válido de personajes.'); } const reemplazar = confirm('¿Reemplazar los datos actuales?\n\nAceptar = Reemplazar todo\nCancelar = Añadir a lo existente'); if(reemplazar){ setPersonajes(persImport); } else { const idsPers = new Set(getPersonajes().map(p => p.id)); const nuevosPers = persImport.map(p => { if(idsPers.has(p.id)) p.id = Date.now() + Math.floor(Math.random()*100000); return p; }); setPersonajes([...nuevosPers, ...getPersonajes()]); } renderListaPersonajes(); alert('Datos importados correctamente (' + persImport.length + ' personaje/s).'); } catch(err){ alert('Error al importar: ' + err.message); } }; reader.readAsText(file); ev.target.value = ''; }
+
+function importar(ev){ 
+  const file = ev.target.files[0]; 
+  if(!file){ return; } 
+  
+  const reader = new FileReader(); 
+  reader.onload = e => { 
+    try { 
+      const data = JSON.parse(e.target.result); 
+      
+      // VALIDACIÓN ESTRICTA: Solo aceptar formato de campaña
+      if (!data || !Array.isArray(data.personajes)) {
+        throw new Error('El archivo no es una campaña válida. Asegúrate de que sea un archivo exportado desde el botón "Exportar Campaña" (debe contener una lista de personajes).');
+      }
+      
+      const persImport = data.personajes;
+      
+      if (persImport.length === 0) {
+        throw new Error('El archivo de campaña está vacío.');
+      }
+
+      // PREGUNTA CLARA: Reemplazar o Cancelar
+      const reemplazar = confirm(
+        '¿Cómo quieres importar esta campaña?\n\n' +
+        'Aceptar = REEMPLAZAR todos los personajes actuales.\n' +
+        'Cancelar = CANCELAR la importación (no se hará nada).'
+      );
+
+      // Si el usuario cancela, abortamos inmediatamente
+      if (!reemplazar) {
+        ev.target.value = '';
+        return; 
+      }
+
+      // Si acepta, reemplazamos todo
+      setPersonajes(persImport); 
+      renderListaPersonajes(); 
+      alert('Campaña importada correctamente. Se han cargado ' + persImport.length + ' personaje/s.'); 
+      
+    } catch(err){ 
+      alert('Error al importar: ' + err.message); 
+    } 
+    
+    // Limpiamos el input para permitir subir el mismo archivo de nuevo si se quiere
+    ev.target.value = ''; 
+  }; 
+  reader.readAsText(file); 
+}
+
 function borrarTodo(){ if(!confirm('¿Borrar TODOS los personajes? Esta acción no se puede deshacer.')) return; localStorage.removeItem(KEY_PERSONAJES); volverLista(); renderEstadisticas(); }
+
+/* =========================================================
+   EXPORTAR / IMPORTAR (PERSONAJE INDIVIDUAL)
+   ========================================================= */
+function exportarPersonajeIndividual() {
+  if (personajeActualId == null) return;
+  const p = getPersonajes().find(x => x.id === personajeActualId);
+  if (!p) return;
+  
+  const blob = new Blob([JSON.stringify(p, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'pj_' + (p.nombre ? p.nombre.replace(/\s+/g, '_') : 'sin_nombre') + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  flash('PJ exportado');
+}
+
+function importarPersonajeIndividual(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const p = JSON.parse(e.target.result);
+      
+      // Validación estricta para personaje individual
+      if (!p || p.id === undefined || p.nombre === undefined || p.personajes !== undefined) {
+        throw new Error('El archivo no parece ser un personaje válido. Asegúrate de que sea un archivo exportado con "Exportar este PJ".');
+      }
+      
+      // Aseguramos que el ID sea único para que no sobreescriba otro
+      const nuevoP = { ...p, id: Date.now() };
+      
+      const ps = getPersonajes();
+      ps.unshift(nuevoP);
+      setPersonajes(ps);
+      
+      alert('Personaje importado correctamente.');
+      volverLista();
+    } catch(err) {
+      alert('Error al importar el personaje: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
 
 /* =========================================================
    INICIALIZAR
