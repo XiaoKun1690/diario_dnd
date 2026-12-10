@@ -70,7 +70,7 @@ function calcularModificadores(){
 function cambiarTab(tab){
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
-  ['personajes','estadisticas','datos'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+  ['personajes','estadisticas','dados','datos'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
   document.getElementById('tab-' + tab).classList.remove('hidden');
   if(tab === 'personajes') renderListaPersonajes();
   if(tab === 'estadisticas') renderEstadisticas();
@@ -349,7 +349,6 @@ function importar(ev){
     try { 
       const data = JSON.parse(e.target.result); 
       
-      // VALIDACIÓN ESTRICTA: Solo aceptar formato de campaña
       if (!data || !Array.isArray(data.personajes)) {
         throw new Error('El archivo no es una campaña válida. Asegúrate de que sea un archivo exportado desde el botón "Exportar Campaña" (debe contener una lista de personajes).');
       }
@@ -360,20 +359,17 @@ function importar(ev){
         throw new Error('El archivo de campaña está vacío.');
       }
 
-      // PREGUNTA CLARA: Reemplazar o Cancelar
       const reemplazar = confirm(
         '¿Cómo quieres importar esta campaña?\n\n' +
         'Aceptar = REEMPLAZAR todos los personajes actuales.\n' +
         'Cancelar = CANCELAR la importación (no se hará nada).'
       );
 
-      // Si el usuario cancela, abortamos inmediatamente
       if (!reemplazar) {
         ev.target.value = '';
         return; 
       }
 
-      // Si acepta, reemplazamos todo
       setPersonajes(persImport); 
       renderListaPersonajes(); 
       alert('Campaña importada correctamente. Se han cargado ' + persImport.length + ' personaje/s.'); 
@@ -382,7 +378,6 @@ function importar(ev){
       alert('Error al importar: ' + err.message); 
     } 
     
-    // Limpiamos el input para permitir subir el mismo archivo de nuevo si se quiere
     ev.target.value = ''; 
   }; 
   reader.readAsText(file); 
@@ -419,12 +414,10 @@ function importarPersonajeIndividual(ev) {
     try {
       const p = JSON.parse(e.target.result);
       
-      // Validación estricta para personaje individual
       if (!p || p.id === undefined || p.nombre === undefined || p.personajes !== undefined) {
         throw new Error('El archivo no parece ser un personaje válido. Asegúrate de que sea un archivo exportado con "Exportar este PJ".');
       }
       
-      // Aseguramos que el ID sea único para que no sobreescriba otro
       const nuevoP = { ...p, id: Date.now() };
       
       const ps = getPersonajes();
@@ -442,7 +435,131 @@ function importarPersonajeIndividual(ev) {
 }
 
 /* =========================================================
+   SONIDO DE DADOS (Web Audio API)
+   ========================================================= */
+function reproducirSonidoDado() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    
+    const ctx = new AudioContext();
+    const osc = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+    
+    osc.connect(gainNode);
+    gainNode.connect(ctx.destination);
+    
+    // Sonido tipo "clac" de madera/plástico
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(150, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.1);
+    
+    gainNode.gain.setValueAtTime(0.3, ctx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+    
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.1);
+  } catch(e) {
+    console.log('Audio no soportado');
+  }
+}
+
+/* =========================================================
+   LANZADOR DE DADOS
+   ========================================================= */
+let dadoActual = 20;
+let historialDados = [];
+
+function seleccionarDado(caras) {
+  dadoActual = caras;
+  document.querySelectorAll('.btn-dice').forEach(btn => {
+    btn.classList.remove('active');
+    if(parseInt(btn.dataset.caras) === caras) {
+      btn.classList.add('active');
+    }
+  });
+}
+
+function tirarDado() {
+  const cant = parseInt(document.getElementById('dice-cant').value) || 1;
+  const mod = parseInt(document.getElementById('dice-mod').value) || 0;
+  
+  const resNum = document.getElementById('dice-num');
+  const resDetail = document.getElementById('dice-detail');
+  const resBox = document.getElementById('dice-resultado');
+  const btnTirar = document.getElementById('btn-tirar');
+  
+  btnTirar.disabled = true;
+  resBox.classList.add('rolling');
+  resBox.classList.remove('natural-20', 'natural-1');
+  
+  setTimeout(() => {
+    let total = 0;
+    let tiradas = [];
+    
+    for(let i=0; i<cant; i++) {
+      const t = Math.floor(Math.random() * dadoActual) + 1;
+      tiradas.push(t);
+      total += t;
+    }
+    
+    const totalFinal = total + mod;
+    
+    resBox.classList.remove('rolling');
+    resNum.textContent = totalFinal;
+    
+    let detalleTexto = `${cant}d${dadoActual} [${tiradas.join(', ')}]`;
+    if (mod !== 0) detalleTexto += ` ${mod >= 0 ? '+' : '-'} ${Math.abs(mod)}`;
+    
+    if (dadoActual === 20 && cant === 1) {
+      if (tiradas[0] === 20) {
+        resBox.classList.add('natural-20');
+        detalleTexto += ' ¡CRÍTICO!';
+      } else if (tiradas[0] === 1) {
+        resBox.classList.add('natural-1');
+        detalleTexto += ' ¡PIFIA!';
+      }
+    }
+    
+    resDetail.textContent = detalleTexto;
+    
+    // Reproducir sonido justo al terminar
+    reproducirSonidoDado();
+
+    historialDados.unshift({
+      texto: `${cant}d${dadoActual} ${mod !== 0 ? (mod >= 0 ? '+' : '-') + Math.abs(mod) : ''} = ${totalFinal} (${tiradas.join(', ')})`,
+      fecha: new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit', second:'2-digit'})
+    });
+    
+    if (historialDados.length > 30) historialDados.pop();
+    
+    renderHistorialDados();
+    btnTirar.disabled = false;
+  }, 600);
+}
+
+function renderHistorialDados() {
+  const cont = document.getElementById('lista-dados');
+  if (historialDados.length === 0) {
+    cont.innerHTML = '<li style="justify-content:center;color:var(--muted);font-style:italic">Sin tiradas todavía</li>';
+    return;
+  }
+  cont.innerHTML = historialDados.map(h => `
+    <li>
+      <span><small style="color:var(--muted)">${h.fecha}</small> ${h.texto}</span>
+    </li>
+  `).join('');
+}
+
+function borrarHistorialDados() {
+  if(!confirm('¿Borrar todo el historial de tiradas?')) return;
+  historialDados = [];
+  renderHistorialDados();
+}
+
+/* =========================================================
    INICIALIZAR
    ========================================================= */
 (function initTema(){ const temaGuardado = localStorage.getItem(KEY_TEMA); aplicarTema(temaGuardado === 'light' ? 'light' : 'dark'); })();
 renderListaPersonajes();
+renderHistorialDados();

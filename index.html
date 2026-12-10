@@ -11,12 +11,23 @@
   <h1>Diario de Campaña D&D 5e</h1>
   <p class="subtitle">Hoja de personaje completa, equipo y estadísticas</p>
 
+  <!-- PESTAÑAS CON ICONOS SVG -->
   <div class="tabs">
-    <button class="tab active" data-tab="personajes" onclick="cambiarTab('personajes')">Personajes</button>
-    <button class="tab" data-tab="estadisticas" onclick="cambiarTab('estadisticas')">Estadísticas</button>
-    <button class="tab" data-tab="datos" onclick="cambiarTab('datos')">Datos</button>
+    <button class="tab active" data-tab="personajes" onclick="cambiarTab('personajes')" title="Personajes">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </button>
+    <button class="tab" data-tab="estadisticas" onclick="cambiarTab('estadisticas')" title="Estadísticas">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+    </button>
+    <button class="tab" data-tab="dados" onclick="cambiarTab('dados')" title="Lanzador de Dados">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+    </button>
+    <button class="tab" data-tab="datos" onclick="cambiarTab('datos')" title="Copia de Seguridad">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+    </button>
   </div>
 
+  <!-- ============ PERSONAJES ============ -->
   <div id="tab-personajes">
     <div id="vista-lista">
       <div class="actions">
@@ -30,7 +41,6 @@
     </div>
 
     <div id="vista-detalle" class="hidden">
-      <!-- BARRA DE ACCIONES DEL PERSONAJE (Solo Exportar y Volver) -->
       <div class="actions">
         <button class="btn-ghost" onclick="volverLista()">← Volver</button>
         <button class="btn-ghost" onclick="exportarPersonajeIndividual()">Exportar este PJ</button>
@@ -292,6 +302,53 @@
       <div class="stats-note">
         El "Total en mo" convierte todo el dinero a monedas de oro usando 1 mpl = 10 mo · 1 mo = 10 mp.
         Los rankings (1º, 2º, 3º) se calculan por columna.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LANZADOR DE DADOS ============ -->
+  <div id="tab-dados" class="hidden">
+    <div class="card">
+      <h2>🎲 Lanzador de Dados</h2>
+      <p style="color:var(--muted); font-size:.85rem; margin-bottom:15px;">Elige el dado, la cantidad, ajusta el modificador y pulsa "Tirar".</p>
+      
+      <div class="dice-controls">
+        <div class="dice-buttons" id="dice-buttons">
+          <button class="btn-dice" data-caras="2" onclick="seleccionarDado(2)">d2</button>
+          <button class="btn-dice" data-caras="4" onclick="seleccionarDado(4)">d4</button>
+          <button class="btn-dice" data-caras="6" onclick="seleccionarDado(6)">d6</button>
+          <button class="btn-dice" data-caras="8" onclick="seleccionarDado(8)">d8</button>
+          <button class="btn-dice" data-caras="10" onclick="seleccionarDado(10)">d10</button>
+          <button class="btn-dice" data-caras="12" onclick="seleccionarDado(12)">d12</button>
+          <button class="btn-dice active" data-caras="20" onclick="seleccionarDado(20)">d20</button>
+          <button class="btn-dice" data-caras="100" onclick="seleccionarDado(100)">d100</button>
+        </div>
+        
+        <div class="dice-inputs">
+          <div class="dice-modifier">
+            <label>Cantidad</label>
+            <input id="dice-cant" type="number" value="1" min="1" max="20" style="width:70px;">
+          </div>
+          <div class="dice-modifier">
+            <label>Modificador</label>
+            <input id="dice-mod" type="number" value="0" placeholder="0" style="width:70px;">
+          </div>
+        </div>
+        
+        <button class="btn-gold btn-lanzar" onclick="tirarDado()" id="btn-tirar">¡Tirar!</button>
+      </div>
+
+      <div class="dice-resultado" id="dice-resultado">
+        <span class="dice-num" id="dice-num">-</span>
+        <span class="dice-detail" id="dice-detail">Selecciona un dado y tira</span>
+      </div>
+
+      <div class="detail-section">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>Historial de Tiradas</h3>
+          <button class="btn-red btn-sm" onclick="borrarHistorialDados()">Borrar Historial</button>
+        </div>
+        <ul id="lista-dados" class="log-list" style="margin-top:10px"></ul>
       </div>
     </div>
   </div>
