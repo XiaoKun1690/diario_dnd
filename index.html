@@ -12,6 +12,7 @@
       --placeholder:#5c5a55; --focus-bg:#2a2a32;
       --shadow:0 4px 12px rgba(0,0,0,0.3);
       --shadow-hover:0 6px 16px rgba(0,0,0,0.4);
+      --orange:#d68b3c; --cyan:#3cb8c0; --pink:#c04a8f;
     }
     body.light{
       --bg:#f4f1ea; --panel:#ffffff; --panel2:#faf8f4; --border:#e2ddd2;
@@ -20,6 +21,7 @@
       --placeholder:#b0aca2; --focus-bg:#ffffff;
       --shadow:0 4px 12px rgba(0,0,0,0.08);
       --shadow-hover:0 6px 16px rgba(0,0,0,0.12);
+      --orange:#b8722d; --cyan:#2a8a91; --pink:#9c3a72;
     }
     *{box-sizing:border-box}
     body{
@@ -31,6 +33,7 @@
     h1{ text-align:center; color:var(--gold); font-family:'Georgia',serif; font-size:1.6rem; letter-spacing:1.5px; margin:8px 0 4px; font-weight:600; text-shadow:0 2px 4px rgba(0,0,0,0.2); }
     .subtitle{ text-align:center; color:var(--muted); font-size:.85rem; margin-bottom:25px; font-style:italic; }
     .container{max-width:1100px;margin:0 auto;position:relative}
+    .icon{display:inline-block;vertical-align:middle;flex-shrink:0}
 
     .theme-toggle{
       position:fixed; bottom:20px; left:20px; width:46px; height:46px;
@@ -39,7 +42,7 @@
       padding:0; transition:.2s; z-index:100; box-shadow:var(--shadow);
     }
     .theme-toggle:hover{ border-color:var(--gold); transform:scale(1.1) rotate(15deg); box-shadow:var(--shadow-hover); }
-    .theme-toggle .icon{display:block; transition:.2s}
+    .theme-toggle .icon{transition:.2s}
 
     .tabs{ display:flex; gap:10px; margin-bottom:20px; justify-content:center; flex-wrap:wrap; }
     .tab{
@@ -53,16 +56,12 @@
     .tab svg { stroke: currentColor; transition: stroke .2s; }
 
     .card{
-      background:var(--panel);
-      border:1px solid var(--border);
-      border-radius:12px;
-      padding:18px 20px;
-      margin-bottom:18px;
-      box-shadow:var(--shadow);
+      background:var(--panel); border:1px solid var(--border); border-radius:12px;
+      padding:18px 20px; margin-bottom:18px; box-shadow:var(--shadow);
       transition:box-shadow .3s;
     }
     .card:hover { box-shadow:var(--shadow-hover); }
-    .card h2{ margin:0 0 12px; font-size:1rem; color:var(--gold); border-bottom:1px solid var(--border); padding-bottom:8px; font-family:'Georgia',serif; font-weight:600; letter-spacing:0.5px; }
+    .card h2{ margin:0 0 12px; font-size:1rem; color:var(--gold); border-bottom:1px solid var(--border); padding-bottom:8px; font-family:'Georgia',serif; font-weight:600; letter-spacing:0.5px; display:flex; align-items:center; gap:8px; }
 
     label{ display:block; font-size:.78rem; color:var(--muted); margin:8px 0 4px; font-weight:600; text-transform:uppercase; letter-spacing:0.3px; }
     input,textarea,select{
@@ -80,7 +79,7 @@
     button{
       cursor:pointer; border:none; border-radius:6px; padding:8px 16px;
       font-weight:600; font-size:.85rem; transition:.15s; font-family:inherit;
-      letter-spacing:0.3px;
+      letter-spacing:0.3px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
     }
     button:active { transform:scale(0.97); }
     .btn-gold{background:var(--gold); color:#121215; box-shadow:0 2px 4px rgba(212, 175, 55, 0.2);}
@@ -89,9 +88,11 @@
     .btn-red:hover{background:rgba(192,57,43,.15); border-color:rgba(192,57,43,.3)}
     .btn-blue{background:var(--panel2); color:var(--blue); border:1px solid var(--border); font-weight:600}
     .btn-blue:hover{border-color:var(--blue); background:rgba(90, 143, 197, 0.1);}
+    .btn-green{background:transparent; color:var(--green); border:1px solid var(--green);}
+    .btn-green:hover{background:rgba(39,174,96,.15);}
     .btn-ghost{
       background:transparent; color:var(--muted); border:1px solid var(--border);
-      display:inline-block; cursor:pointer; border-radius:6px; padding:8px 16px;
+      cursor:pointer; border-radius:6px; padding:8px 16px;
       font-weight:600; font-size:.85rem; transition:.15s; font-family:inherit; text-align:center;
       user-select: none;
     }
@@ -99,20 +100,15 @@
     .btn-ghost:active { transform:scale(0.97) translateY(0); }
     .btn-ghost:focus{outline:none; box-shadow:none;}
 
-    .btn-ghost, .btn-gold, .btn-red, .btn-blue {
-      text-transform: none;
-    }
+    .btn-ghost, .btn-gold, .btn-red, .btn-blue, .btn-green { text-transform: none; }
 
-    label.btn-ghost:active, label.btn-ghost:focus {
-      background:transparent;
-      color:var(--muted);
-      border-color:var(--border);
-    }
-    label.btn-ghost:hover {
-      color:var(--text); border-color:var(--gold); background:var(--panel2);
-    }
+    label.btn-ghost:active, label.btn-ghost:focus { background:transparent; color:var(--muted); border-color:var(--border); }
+    label.btn-ghost:hover { color:var(--text); border-color:var(--gold); background:var(--panel2); }
 
     .btn-sm{padding:5px 12px; font-size:.78rem}
+    .btn-sm .icon{width:14px; height:14px}
+    .btn-icon{padding:5px 7px; font-size:.78rem}
+    .btn-icon .icon{width:14px; height:14px}
     .actions{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; align-items:center}
     .footer{display:flex; align-items:center; gap:10px; margin-top:10px}
     #saved{color:var(--green); font-size:.8rem; margin-left:auto; font-weight:600;}
@@ -127,8 +123,8 @@
     .char-card .del{position:absolute; top:8px; right:8px; padding:4px 8px; font-size:.75rem}
     .char-card h3{margin:0 0 6px; color:var(--gold); font-size:1.1rem; padding-right:30px; font-family:'Georgia',serif; font-weight:600}
     .char-card .cls{color:var(--muted); font-size:.85rem; margin-bottom:8px}
-    .char-card .coin{ display:inline-block; font-size:.75rem; background:var(--gold-light); color:var(--gold); border-radius:12px; padding:3px 10px; margin:2px 4px 0 0; font-weight:600; }
-    .char-card .hp{font-size:.85rem; margin-top:8px; color:var(--muted); font-weight:500;}
+    .char-card .coin{ display:inline-flex; align-items:center; gap:3px; font-size:.75rem; background:var(--gold-light); color:var(--gold); border-radius:12px; padding:3px 10px; margin:2px 4px 0 0; font-weight:600; }
+    .char-card .hp{font-size:.85rem; margin-top:8px; color:var(--muted); font-weight:500; display:flex; align-items:center; gap:4px;}
 
     .char-header{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; min-height:20px}
     .char-header h2{margin:0; border:none; padding:0; font-size:1.3rem; color:var(--gold); font-family:'Georgia',serif; min-height:1.4em; letter-spacing:0.5px;}
@@ -143,12 +139,29 @@
     .detail-section h3 .total-peso{font-size:.8rem; color:var(--muted); font-family:'Segoe UI',sans-serif; font-weight:400; text-transform:none;}
 
     .stats-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; margin-bottom:12px; }
-    .stat-box { background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center; transition:.2s; }
+    .stat-box { background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center; transition:.2s; position:relative; }
     .stat-box:hover { border-color:var(--gold); }
     .stat-box label { margin:0 0 4px; font-size:.7rem; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); }
     .stat-box input { text-align:center; padding:6px; font-size:1.2rem; font-weight:bold; background:transparent; border:none; border-bottom:2px solid var(--border); border-radius:0; }
     .stat-box input:focus { border-bottom-color:var(--gold); box-shadow:none; }
     .stat-box .sub { font-size:1rem; color:var(--gold); font-weight:bold; margin-top:4px; display:block; }
+
+    .hp-system { display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-top:6px; }
+    .hp-bar-container { flex:1 1 100%; height:20px; background:var(--panel); border-radius:10px; overflow:hidden; position:relative; border:1px solid var(--border); min-width:180px; }
+    .hp-bar-fill { height:100%; background:linear-gradient(90deg, var(--red), var(--orange)); transition:width .4s, background .4s; border-radius:9px; }
+    .hp-bar-fill.high { background:linear-gradient(90deg, var(--green), var(--cyan)); }
+    .hp-bar-fill.medium { background:linear-gradient(90deg, var(--orange), var(--gold)); }
+    .hp-bar-fill.low { background:linear-gradient(90deg, var(--red), var(--orange)); }
+    .hp-bar-fill.dead { background:var(--red); }
+    .hp-bar-text { position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:bold; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,0.6); }
+    .hp-fields { display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; }
+    .hp-field { display:flex; flex-direction:column; gap:2px; }
+    .hp-field label { margin:0; font-size:.7rem; }
+    .hp-field input { width:80px; text-align:center; padding:6px; font-weight:bold; }
+    .hp-field input.hp-actual { color:var(--green); }
+    .hp-field input.hp-max { color:var(--gold); }
+    .hp-adjust { display:flex; gap:5px; align-items:center; }
+    .hp-adjust button { padding:6px 10px; font-size:.8rem; }
 
     .item-list{list-style:none; margin:0; padding:0}
     .item-list li{
@@ -164,6 +177,18 @@
     .item-list li .item-desc{ font-size:.8rem; color:var(--muted); font-style:italic; margin-top:6px; padding-top:6px; border-top:1px dashed var(--border); display:block; }
     .item-list li .item-actions{display:flex; gap:6px; align-items:center}
 
+    .item-form { display:none; background:var(--panel); border:1px solid var(--gold); border-radius:8px; padding:12px; margin-bottom:10px; }
+    .item-form.active { display:block; }
+    .item-form h4 { margin:0 0 10px; color:var(--gold); font-size:.85rem; font-family:'Georgia',serif; letter-spacing:.5px; }
+    .item-form .form-row { display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; margin-bottom:8px; }
+    .item-form .form-row:last-child { margin-bottom:0; }
+    .item-form .field-mini{flex:1; min-width:100px}
+    .item-form .field-mini label{margin:0 0 3px; font-size:.72rem}
+    .item-form input, .item-form select, .item-form textarea{width:100%; font-size:.85rem; padding:6px 8px}
+    .item-form .narrow{flex:0 0 80px; min-width:60px}
+    .item-form .desc-field{flex:2 1 200px}
+    .item-form-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:10px; }
+
     .add-inline{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:flex-end; padding-top:12px; border-top:1px dashed var(--border); }
     .add-inline .field-mini{flex:1; min-width:100px}
     .add-inline .field-mini label{margin:0 0 3px; font-size:.72rem}
@@ -174,12 +199,12 @@
     .empty{text-align:center; color:var(--muted); padding:30px; font-style:italic; font-size:.9rem}
     .stats-note{font-size:.8rem; color:var(--muted); margin-top:10px; font-style:italic; line-height:1.4;}
 
-    .log-list { max-height: 250px; overflow-y: auto; font-size:.85rem; background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:0; margin:0; list-style:none; }
-    .log-list li { display:flex; justify-content:space-between; padding:10px 12px; border-bottom:1px solid var(--border); align-items:center; transition:background .15s; }
+    .log-list { max-height: 280px; overflow-y: auto; font-size:.85rem; background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:0; margin:0; list-style:none; }
+    .log-list li { display:flex; justify-content:space-between; padding:10px 12px; border-bottom:1px solid var(--border); align-items:center; transition:background .15s; gap:8px; }
     .log-list li:hover { background:rgba(255,255,255,0.02); }
     .log-list li:last-child { border-bottom:none; }
-    .log-list .log-dmg { color:var(--red); font-weight:bold; font-size:.95rem; }
-    .log-list .log-heal { color:var(--green); font-weight:bold; font-size:.95rem; }
+    .log-list .log-dmg { color:var(--red); font-weight:bold; font-size:.95rem; display:inline-flex; align-items:center; gap:3px; }
+    .log-list .log-heal { color:var(--green); font-weight:bold; font-size:.95rem; display:inline-flex; align-items:center; gap:3px; }
     .log-list .btn-del-log { background:transparent; color:var(--muted); border:none; cursor:pointer; font-size:1rem; padding:2px 6px; border-radius:4px; transition:.15s; }
     .log-list .btn-del-log:hover { color:var(--red); background:rgba(192,57,43,.15); }
 
@@ -211,13 +236,12 @@
     .modo-btn {
       flex:1; min-width:100px; padding:10px 8px; background:var(--panel2); color:var(--muted);
       border:2px solid var(--border); border-radius:8px; font-weight:600; font-size:.8rem;
-      transition:.2s; display:flex; flex-direction:column; align-items:center; gap:4px;
+      transition:.2s; display:flex; flex-direction:column; align-items:center; gap:6px;
     }
     .modo-btn:hover { color:var(--text); border-color:var(--muted); }
     .modo-btn.active { color:var(--gold); border-color:var(--gold); background:var(--gold-light); }
-    .modo-btn .modo-icon { font-size:1.3rem; line-height:1; }
+    .modo-btn svg { width:20px; height:20px; }
     .modo-btn .modo-label { font-size:.72rem; text-transform:uppercase; letter-spacing:.5px; }
-
     .modo-normal.active { color:var(--blue); border-color:var(--blue); background:rgba(90,143,197,.15); }
     .modo-ventaja.active { color:var(--green); border-color:var(--green); background:rgba(39,174,96,.15); }
     .modo-desventaja.active { color:var(--red); border-color:var(--red); background:rgba(192,57,43,.15); }
@@ -225,7 +249,7 @@
     .modificadores-rapidos { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
     .mod-rapido {
       background:var(--panel2); border:1px solid var(--border); color:var(--muted);
-      padding:5px 10px; border-radius:20px; font-size:.78rem; font-weight:600; transition:.2s;
+      padding:5px 12px; border-radius:20px; font-size:.78rem; font-weight:600; transition:.2s;
     }
     .mod-rapido:hover { color:var(--gold); border-color:var(--gold); background:var(--gold-light); }
     .mod-rapido:active { transform:scale(0.95); }
@@ -254,13 +278,8 @@
       75% { transform: rotate(270deg) scale(1.1); opacity: 0.8; }
       100% { transform: rotate(360deg) scale(1); opacity: 1; }
     }
-    .dice-resultado.rolling .dice-num {
-      animation: spin 0.3s linear infinite;
-      color: var(--muted);
-    }
-    .dice-resultado.rolling .dice-detail {
-      opacity: 0.5;
-    }
+    .dice-resultado.rolling .dice-num { animation: spin 0.3s linear infinite; color: var(--muted); }
+    .dice-resultado.rolling .dice-detail { opacity: 0.5; }
 
     .dice-num { font-size:5rem; font-weight:bold; color:var(--gold); line-height:1; margin-bottom:10px; font-family:'Georgia',serif; text-shadow:0 4px 8px rgba(0,0,0,0.2); }
     .dice-detail { font-size:1rem; color:var(--muted); text-align:center; font-weight:500; }
@@ -287,17 +306,24 @@
     .stats-table .total-dinero{color:var(--gold); font-weight:600}
 
     .hidden{display:none}
-    .badge { display:inline-block; padding:3px 8px; border-radius:6px; font-size:.7rem; font-weight:bold; background:var(--purple); color:#fff; margin-left:6px; letter-spacing:0.5px; }
+    .badge { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:6px; font-size:.7rem; font-weight:bold; background:var(--purple); color:#fff; margin-left:6px; letter-spacing:0.5px; }
     .badge-cantrip { background:var(--blue); }
     .badge-level1 { background:var(--purple); }
 
-    .hist-badges { display:inline-flex; gap:4px; margin-left:6px; }
-    .hist-badge { padding:1px 6px; border-radius:4px; font-size:.68rem; font-weight:bold; }
+    .hist-badges { display:inline-flex; gap:4px; margin-left:6px; vertical-align:middle; }
+    .hist-badge { display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:4px; font-size:.68rem; font-weight:bold; }
+    .hist-badge svg { width:10px; height:10px; }
     .hist-badge.ventaja { background:var(--green); color:#fff; }
     .hist-badge.desventaja { background:var(--red); color:#fff; }
     .hist-badge.critico { background:var(--gold); color:#121215; }
     .hist-badge.pifia { background:#5c1a1a; color:#fff; }
     .hist-badge.porcentaje { background:var(--purple); color:#fff; }
+
+    .summary-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:18px; }
+    .summary-card { background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:14px; text-align:center; transition:.2s; }
+    .summary-card:hover { border-color:var(--gold); transform:translateY(-2px); }
+    .summary-card .sc-value { font-size:1.6rem; font-weight:bold; color:var(--gold); font-family:'Georgia',serif; line-height:1; }
+    .summary-card .sc-label { font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-top:6px; }
 
     @media (max-width:600px){
       body{padding:12px; padding-bottom:80px}
@@ -311,6 +337,7 @@
       .dice-num { font-size:3.5rem; }
       .dice-inputs { flex-direction:column; gap:12px; }
       .tab { padding:10px 14px; }
+      .hp-system { flex-direction:column; align-items:stretch; }
     }
   </style>
 </head>
@@ -327,7 +354,7 @@
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
     </button>
     <button class="tab" data-tab="dados" onclick="cambiarTab('dados')" title="Lanzador de Dados">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8" cy="8" r="1.2" fill="currentColor"></circle><circle cx="16" cy="8" r="1.2" fill="currentColor"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle><circle cx="8" cy="16" r="1.2" fill="currentColor"></circle><circle cx="16" cy="16" r="1.2" fill="currentColor"></circle></svg>
     </button>
     <button class="tab" data-tab="datos" onclick="cambiarTab('datos')" title="Copia de Seguridad">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
@@ -337,20 +364,38 @@
   <div id="tab-personajes">
     <div id="vista-lista">
       <div class="actions">
-        <button class="btn-gold" onclick="nuevoPersonaje()">+ Nuevo personaje</button>
-        <button class="btn-ghost" onclick="cargarEjemplo()">Cargar Personaje de Ejemplo (Kaelen)</button>
+        <button class="btn-gold" onclick="nuevoPersonaje()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nuevo personaje
+        </button>
+        <button class="btn-ghost" onclick="cargarEjemplo()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Cargar Ejemplo (Kaelen)
+        </button>
       </div>
       <div class="card">
-        <h2>Mis personajes</h2>
+        <h2>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Mis personajes
+        </h2>
         <div id="lista-personajes" class="char-grid"></div>
       </div>
     </div>
 
     <div id="vista-detalle" class="hidden">
       <div class="actions">
-        <button class="btn-ghost" onclick="volverLista()">← Volver</button>
-        <button class="btn-ghost" onclick="exportarPersonajeIndividual()">Exportar este PJ</button>
-        <button class="btn-red" onclick="borrarPersonajeActual()">Eliminar personaje</button>
+        <button class="btn-ghost" onclick="volverLista()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Volver
+        </button>
+        <button class="btn-ghost" onclick="exportarPersonajeIndividual()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar este PJ
+        </button>
+        <button class="btn-red" onclick="borrarPersonajeActual()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Eliminar personaje
+        </button>
       </div>
 
       <div class="card">
@@ -365,11 +410,39 @@
           <div><label>Raza</label><input id="det-raza" placeholder="Ej: Semielfo" oninput="actualizarPersonaje()"></div>
         </div>
         <div class="row4" style="margin-top:6px">
-          <div><label>Puntos de vida (HP)</label><input id="det-hp" placeholder="Ej: 32/40" oninput="actualizarPersonaje()"></div>
           <div><label>CA (Armadura)</label><input id="det-ca" placeholder="Ej: 16" oninput="actualizarPersonaje()"></div>
           <div><label>Iniciativa</label><input id="det-iniciativa" placeholder="Ej: +3" oninput="actualizarPersonaje()"></div>
           <div><label>Bonif. Competencia</label><input id="det-prof" placeholder="Ej: +2" oninput="actualizarPersonaje(); calcularModificadores()"></div>
+          <div><label>Velocidad</label><input id="det-speed" placeholder="Ej: 30ft." oninput="actualizarPersonaje()"></div>
         </div>
+
+        <div class="detail-section" style="margin-top:15px">
+          <h3>Puntos de Vida (HP)</h3>
+          <div class="hp-system">
+            <div class="hp-fields">
+              <div class="hp-field">
+                <label>Vida actual</label>
+                <input id="det-hp-actual" type="number" min="0" placeholder="0" class="hp-actual" oninput="actualizarPersonaje(); actualizarBarraHP()">
+              </div>
+              <div class="hp-field">
+                <label>Vida máxima</label>
+                <input id="det-hp-max" type="number" min="1" placeholder="0" class="hp-max" oninput="actualizarPersonaje(); actualizarBarraHP()">
+              </div>
+            </div>
+            <div class="hp-adjust">
+              <button class="btn-ghost btn-sm" onclick="ajustarHP(-1)" style="color:var(--red); border-color:var(--red);">-1</button>
+              <button class="btn-ghost btn-sm" onclick="ajustarHP(-5)" style="color:var(--red); border-color:var(--red);">-5</button>
+              <button class="btn-ghost btn-sm" onclick="ajustarHP(5)" style="color:var(--green); border-color:var(--green);">+5</button>
+              <button class="btn-ghost btn-sm" onclick="ajustarHP(1)" style="color:var(--green); border-color:var(--green);">+1</button>
+              <button class="btn-green btn-sm" onclick="restaurarHP()" title="Restaurar vida al máximo">Max</button>
+            </div>
+            <div class="hp-bar-container">
+              <div class="hp-bar-fill" id="hp-bar-fill" style="width:100%"></div>
+              <div class="hp-bar-text" id="hp-bar-text">0 / 0</div>
+            </div>
+          </div>
+        </div>
+
         <div class="row4" style="margin-top:6px">
           <div><label>Género</label><input id="det-genero" placeholder="Ej: Masculino" oninput="actualizarPersonaje()"></div>
           <div><label>Edad</label><input id="det-edad" placeholder="Ej: 25" oninput="actualizarPersonaje()"></div>
@@ -435,20 +508,19 @@
         <div class="detail-section">
           <h3>Velocidad, Sentidos y Condiciones</h3>
           <div class="row4">
-            <div><label>Velocidad</label><input id="det-speed" placeholder="Ej: 30ft." oninput="actualizarPersonaje()"></div>
             <div><label>Vuelo (Fly)</label><input id="det-fly" placeholder="Ej: 30ft." oninput="actualizarPersonaje()"></div>
             <div><label>Trepar (Climb)</label><input id="det-climb" placeholder="Ej: 20ft." oninput="actualizarPersonaje()"></div>
             <div><label>Nadar (Swim)</label><input id="det-swim" placeholder="Ej: 30ft." oninput="actualizarPersonaje()"></div>
+            <div><label>Visión</label><input id="det-vision" placeholder="Ej: Visión en la oscuridad 60ft" oninput="actualizarPersonaje()"></div>
           </div>
           <div class="row4" style="margin-top:6px">
-            <div><label>Visión</label><input id="det-vision" placeholder="Ej: Visión en la oscuridad 60ft" oninput="actualizarPersonaje()"></div>
             <div><label>Percepción Pasiva</label><input id="det-percepcion" placeholder="Ej: 12" oninput="actualizarPersonaje()"></div>
             <div><label>Inspiración</label><input id="det-inspiracion" placeholder="Ej: Sí / No" oninput="actualizarPersonaje()"></div>
             <div><label>Agotamiento</label><input id="det-agotamiento" placeholder="Ej: 0" oninput="actualizarPersonaje()"></div>
+            <div><label>Otros sentidos</label><input id="det-sentidos" placeholder="Ej: Percepción pasiva 7" oninput="actualizarPersonaje()"></div>
           </div>
           <div class="row" style="margin-top:6px">
             <div><label>Condiciones</label><input id="det-condiciones" placeholder="Ej: Envenenado, Cegado" oninput="actualizarPersonaje()"></div>
-            <div><label>Otros sentidos</label><input id="det-sentidos" placeholder="Ej: Percepción pasiva 7" oninput="actualizarPersonaje()"></div>
           </div>
         </div>
 
@@ -497,41 +569,96 @@
         <div class="detail-section">
           <h3>Símbolos y Marcas</h3>
           <ul id="lista-marcas" class="item-list"></ul>
-          <div class="add-inline">
-            <div class="field-mini" style="flex:1"><label>Icono</label>
-              <select id="marca-icono">
-                <option value="⚔️">⚔️ Militar</option><option value="🗡️">🗡️ Asesino</option><option value="🏹">🏹 Cazador</option><option value="🛡️">🛡️ Guardia</option><option value="👑">👑 Nobleza</option><option value="🏴‍☠️">🏴‍☠️ Pirata</option><option value="🔥">🔥 Caos</option><option value="🐉">🐉 Dragón</option><option value="🦇">🦇 Vampiro</option><option value="⛓️">⛓️ Esclavo</option><option value="🎭">🎭 Gremio</option><option value="🌟">🌟 Héroe</option><option value="💀">💀 Culto</option><option value="🌿">🌿 Druida</option><option value="💎">💎 Comerciante</option><option value="⚓">⚓ Marino</option><option value="🔮">🔮 Mágico</option>
-              </select>
+          <div class="item-form" id="form-marcas">
+            <h4 id="form-title-marcas">Añadir marca</h4>
+            <input type="hidden" id="edit-index-marcas" value="-1">
+            <div class="form-row">
+              <div class="field-mini" style="flex:1"><label>Icono</label>
+                <select id="marca-icono">
+                  <option value="militar">Militar</option>
+                  <option value="asesino">Asesino</option>
+                  <option value="cazador">Cazador</option>
+                  <option value="guardia">Guardia</option>
+                  <option value="nobleza">Nobleza</option>
+                  <option value="pirata">Pirata</option>
+                  <option value="caos">Caos</option>
+                  <option value="dragon">Dragón</option>
+                  <option value="vampiro">Vampiro</option>
+                  <option value="esclavo">Esclavo</option>
+                  <option value="gremio">Gremio</option>
+                  <option value="heroe">Héroe</option>
+                  <option value="culto">Culto</option>
+                  <option value="druida">Druida</option>
+                  <option value="comerciante">Comerciante</option>
+                  <option value="marino">Marino</option>
+                  <option value="magico">Mágico</option>
+                </select>
+              </div>
+              <div class="field-mini" style="flex:2"><label>Nombre del Símbolo</label><input id="marca-nombre" placeholder="Ej: Tatuaje del Gremio..."></div>
+              <div class="field-mini desc-field"><label>Descripción / Procedencia</label><input id="marca-desc" placeholder="Ej: Tatuaje en el brazo derecho"></div>
             </div>
-            <div class="field-mini" style="flex:2"><label>Nombre del Símbolo</label><input id="marca-nombre" placeholder="Ej: Tatuaje del Gremio..."></div>
-            <div class="field-mini desc-field"><label>Descripción / Procedencia</label><input id="marca-desc" placeholder="Ej: Tatuaje en el brazo derecho"></div>
-            <button class="btn-blue btn-sm" onclick="agregarItem('marcas')">Añadir</button>
+            <div class="item-form-actions">
+              <button class="btn-ghost btn-sm" onclick="cancelarEdicion('marcas')">Cancelar</button>
+              <button class="btn-gold btn-sm" onclick="guardarItem('marcas')">Guardar</button>
+            </div>
+          </div>
+          <div class="actions" style="margin-top:10px; margin-bottom:0">
+            <button class="btn-blue btn-sm" onclick="abrirFormulario('marcas')">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Añadir marca
+            </button>
           </div>
         </div>
 
         <div class="detail-section">
           <h3>Inventario <span class="total-peso" id="total-peso">Peso total: 0 kg / 0 lb</span></h3>
           <ul id="lista-inventario" class="item-list"></ul>
-          <div class="add-inline">
-            <div class="field-mini" style="flex:2"><label>Objeto</label><input id="inv-nombre" placeholder="Ej: Cuerda (15 m)"></div>
-            <div class="field-mini narrow"><label>Cant.</label><input id="inv-cant" type="number" min="1" value="1"></div>
-            <div class="field-mini narrow"><label>Peso (kg)</label><input id="inv-peso" type="number" min="0" step="0.1" placeholder="0.0"></div>
-            <div class="field-mini desc-field"><label>Descripción</label><input id="inv-desc" placeholder="Opcional"></div>
-            <button class="btn-blue btn-sm" onclick="agregarItem('inventario')">Añadir</button>
+          <div class="item-form" id="form-inventario">
+            <h4 id="form-title-inventario">Añadir objeto</h4>
+            <input type="hidden" id="edit-index-inventario" value="-1">
+            <div class="form-row">
+              <div class="field-mini" style="flex:2"><label>Objeto</label><input id="inv-nombre" placeholder="Ej: Cuerda (15 m)"></div>
+              <div class="field-mini narrow"><label>Cant.</label><input id="inv-cant" type="number" min="1" value="1"></div>
+              <div class="field-mini narrow"><label>Peso (kg)</label><input id="inv-peso" type="number" min="0" step="0.1" placeholder="0.0"></div>
+              <div class="field-mini desc-field"><label>Descripción</label><input id="inv-desc" placeholder="Opcional"></div>
+            </div>
+            <div class="item-form-actions">
+              <button class="btn-ghost btn-sm" onclick="cancelarEdicion('inventario')">Cancelar</button>
+              <button class="btn-gold btn-sm" onclick="guardarItem('inventario')">Guardar</button>
+            </div>
+          </div>
+          <div class="actions" style="margin-top:10px; margin-bottom:0">
+            <button class="btn-blue btn-sm" onclick="abrirFormulario('inventario')">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Añadir objeto
+            </button>
           </div>
         </div>
 
         <div class="detail-section">
           <h3>Armas</h3>
           <ul id="lista-armas" class="item-list"></ul>
-          <div class="add-inline">
-            <div class="field-mini" style="flex:1.5"><label>Arma</label><input id="arma-nombre" placeholder="Ej: Espada corta"></div>
-            <div class="field-mini narrow"><label>Daño</label><input id="arma-dano" placeholder="Ej: 1d6+3"></div>
-            <div class="field-mini narrow"><label>Rango</label><input id="arma-rango" placeholder="Ej: Cuerpo"></div>
-            <div class="field-mini narrow"><label>Tipo</label><input id="arma-tipo" placeholder="Ej: Cortante"></div>
-            <div class="field-mini narrow"><label>Bonif. Ataque</label><input id="arma-bonif" placeholder="Ej: +5"></div>
-            <div class="field-mini desc-field"><label>Desc.</label><input id="arma-desc" placeholder="Opcional"></div>
-            <button class="btn-blue btn-sm" onclick="agregarItem('armas')">Añadir</button>
+          <div class="item-form" id="form-armas">
+            <h4 id="form-title-armas">Añadir arma</h4>
+            <input type="hidden" id="edit-index-armas" value="-1">
+            <div class="form-row">
+              <div class="field-mini" style="flex:1.5"><label>Arma</label><input id="arma-nombre" placeholder="Ej: Espada corta"></div>
+              <div class="field-mini narrow"><label>Daño</label><input id="arma-dano" placeholder="Ej: 1d6+3"></div>
+              <div class="field-mini narrow"><label>Rango</label><input id="arma-rango" placeholder="Ej: Cuerpo"></div>
+              <div class="field-mini narrow"><label>Tipo</label><input id="arma-tipo" placeholder="Ej: Cortante"></div>
+              <div class="field-mini narrow"><label>Bonif. Ataque</label><input id="arma-bonif" placeholder="Ej: +5"></div>
+              <div class="field-mini desc-field"><label>Desc.</label><input id="arma-desc" placeholder="Opcional"></div>
+            </div>
+            <div class="item-form-actions">
+              <button class="btn-ghost btn-sm" onclick="cancelarEdicion('armas')">Cancelar</button>
+              <button class="btn-gold btn-sm" onclick="guardarItem('armas')">Guardar</button>
+            </div>
+          </div>
+          <div class="actions" style="margin-top:10px; margin-bottom:0">
+            <button class="btn-blue btn-sm" onclick="abrirFormulario('armas')">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Añadir arma
+            </button>
           </div>
         </div>
 
@@ -544,17 +671,32 @@
             <div><label>Espacios de Conjuro</label><input id="det-spell-slots" placeholder="Ej: 2/2" oninput="actualizarPersonaje()"></div>
           </div>
           <ul id="lista-hechizos" class="item-list"></ul>
-          <div class="add-inline">
-            <div class="field-mini" style="flex:1.5"><label>Hechizo / Truco</label><input id="hechizo-nombre" placeholder="Ej: Mano de Mago"></div>
-            <div class="field-mini narrow"><label>Nivel</label><input id="hechizo-nivel" placeholder="Ej: 0"></div>
-            <div class="field-mini narrow"><label>Escuela</label><input id="hechizo-escuela" placeholder="Ej: Conjuración"></div>
-            <div class="field-mini narrow"><label>Tiempo</label><input id="hechizo-tiempo" placeholder="Ej: 1 acción"></div>
-            <div class="field-mini narrow"><label>Alcance</label><input id="hechizo-alcance" placeholder="Ej: 30 pies"></div>
-            <div class="field-mini narrow"><label>Duración</label><input id="hechizo-duracion" placeholder="Ej: 1 minuto"></div>
-            <div class="field-mini narrow"><label>Componentes</label><input id="hechizo-componentes" placeholder="Ej: V, S"></div>
-            <div class="field-mini narrow"><label>Fuente</label><input id="hechizo-fuente" placeholder="Ej: Manual del Jugador"></div>
-            <div class="field-mini desc-field"><label>Descripción</label><textarea id="hechizo-desc" placeholder="Efecto del conjuro..." rows="2"></textarea></div>
-            <button class="btn-blue btn-sm" onclick="agregarItem('hechizos')">Añadir</button>
+          <div class="item-form" id="form-hechizos">
+            <h4 id="form-title-hechizos">Añadir hechizo</h4>
+            <input type="hidden" id="edit-index-hechizos" value="-1">
+            <div class="form-row">
+              <div class="field-mini" style="flex:1.5"><label>Hechizo / Truco</label><input id="hechizo-nombre" placeholder="Ej: Mano de Mago"></div>
+              <div class="field-mini narrow"><label>Nivel</label><input id="hechizo-nivel" placeholder="Ej: 0"></div>
+              <div class="field-mini narrow"><label>Escuela</label><input id="hechizo-escuela" placeholder="Ej: Conjuración"></div>
+              <div class="field-mini narrow"><label>Tiempo</label><input id="hechizo-tiempo" placeholder="Ej: 1 acción"></div>
+              <div class="field-mini narrow"><label>Alcance</label><input id="hechizo-alcance" placeholder="Ej: 30 pies"></div>
+              <div class="field-mini narrow"><label>Duración</label><input id="hechizo-duracion" placeholder="Ej: 1 minuto"></div>
+              <div class="field-mini narrow"><label>Componentes</label><input id="hechizo-componentes" placeholder="Ej: V, S"></div>
+              <div class="field-mini narrow"><label>Fuente</label><input id="hechizo-fuente" placeholder="Ej: Manual del Jugador"></div>
+            </div>
+            <div class="form-row">
+              <div class="field-mini desc-field" style="flex:1"><label>Descripción</label><textarea id="hechizo-desc" placeholder="Efecto del conjuro..." rows="2"></textarea></div>
+            </div>
+            <div class="item-form-actions">
+              <button class="btn-ghost btn-sm" onclick="cancelarEdicion('hechizos')">Cancelar</button>
+              <button class="btn-gold btn-sm" onclick="guardarItem('hechizos')">Guardar</button>
+            </div>
+          </div>
+          <div class="actions" style="margin-top:10px; margin-bottom:0">
+            <button class="btn-blue btn-sm" onclick="abrirFormulario('hechizos')">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Añadir hechizo
+            </button>
           </div>
         </div>
 
@@ -589,7 +731,11 @@
 
   <div id="tab-estadisticas" class="hidden">
     <div class="card">
-      <h2>Tabla comparativa de personajes</h2>
+      <h2>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        Tabla comparativa de personajes
+      </h2>
+      <div class="summary-grid" id="resumen-global"></div>
       <div id="tabla-stats"></div>
       <div class="stats-note">
         El "Total en mo" convierte todo el dinero a monedas de oro usando 1 mpl = 10 mo · 1 mo = 10 mp.
@@ -600,7 +746,10 @@
 
   <div id="tab-dados" class="hidden">
     <div class="card">
-      <h2>🎲 Lanzador de Dados</h2>
+      <h2>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8" cy="8" r="1.2" fill="currentColor"></circle><circle cx="16" cy="8" r="1.2" fill="currentColor"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle><circle cx="8" cy="16" r="1.2" fill="currentColor"></circle><circle cx="16" cy="16" r="1.2" fill="currentColor"></circle></svg>
+        Lanzador de Dados
+      </h2>
       <p style="color:var(--muted); font-size:.85rem; margin-bottom:15px;">Elige el dado, la cantidad, ajusta el modificador y pulsa "Tirar".</p>
       
       <div class="dice-controls">
@@ -617,15 +766,15 @@
 
         <div class="dice-modo" id="dice-modo">
           <button class="modo-btn modo-normal active" data-modo="normal" onclick="seleccionarModo('normal')">
-            <span class="modo-icon">🎯</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
             <span class="modo-label">Normal</span>
           </button>
           <button class="modo-btn modo-ventaja" data-modo="ventaja" onclick="seleccionarModo('ventaja')">
-            <span class="modo-icon">⬆️</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 11 12 6 7 11"></polyline><polyline points="17 18 12 13 7 18"></polyline></svg>
             <span class="modo-label">Ventaja</span>
           </button>
           <button class="modo-btn modo-desventaja" data-modo="desventaja" onclick="seleccionarModo('desventaja')">
-            <span class="modo-icon">⬇️</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"></polyline><polyline points="7 6 12 11 17 6"></polyline></svg>
             <span class="modo-label">Desventaja</span>
           </button>
         </div>
@@ -659,7 +808,10 @@
         </div>
         
         <button class="btn-gold btn-lanzar" onclick="tirarDado()" id="btn-tirar">¡Tirar!</button>
-        <button class="btn-blue" onclick="tirarPorcentaje()" id="btn-porcentaje" style="padding:14px; font-size:1rem; letter-spacing:1px; text-transform:uppercase;">Tirar d100 (Porcentaje)</button>
+        <button class="btn-blue" onclick="tirarPorcentaje()" id="btn-porcentaje" style="padding:14px; font-size:1rem; letter-spacing:1px; text-transform:uppercase;">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+          Tirar d100 (Porcentaje)
+        </button>
       </div>
 
       <div class="dice-resultado" id="dice-resultado">
@@ -671,8 +823,14 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h3 style="margin:0">Historial de Tiradas</h3>
           <div style="display:flex; gap:8px;">
-            <button class="btn-ghost btn-sm" onclick="exportarHistorialDados()" title="Exportar historial a TXT">📥 Exportar</button>
-            <button class="btn-red btn-sm" onclick="borrarHistorialDados()">Borrar Historial</button>
+            <button class="btn-ghost btn-sm" onclick="exportarHistorialDados()" title="Exportar historial a TXT">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exportar
+            </button>
+            <button class="btn-red btn-sm" onclick="borrarHistorialDados()">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Borrar
+            </button>
           </div>
         </div>
         <ul id="lista-dados" class="log-list" style="margin-top:10px"></ul>
@@ -682,27 +840,35 @@
 
   <div id="tab-datos" class="hidden">
     <div class="card">
-      <h2>Copia de seguridad</h2>
+      <h2>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+        Copia de seguridad
+      </h2>
       
       <div class="detail-section" style="margin-top:0">
         <h3>Campaña Completa</h3>
-        <p style="color:var(--muted); font-size:.85rem; margin-bottom:10px;">
-          Exporta o importa todos los personajes de tu campaña en un solo archivo.
-        </p>
+        <p style="color:var(--muted); font-size:.85rem; margin-bottom:10px;">Exporta o importa todos los personajes de tu campaña en un solo archivo.</p>
         <div class="actions" style="margin-top:0">
-          <button class="btn-ghost" onclick="exportar()">Exportar Campaña</button>
-          <label for="importFile" class="btn-ghost" style="cursor:pointer;" onclick="this.blur()">Importar Campaña</label>
+          <button class="btn-ghost" onclick="exportar()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar Campaña
+          </button>
+          <label for="importFile" class="btn-ghost" style="cursor:pointer;" onclick="this.blur()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Importar Campaña
+          </label>
           <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importar(event)">
         </div>
       </div>
 
       <div class="detail-section">
         <h3>Personaje Individual</h3>
-        <p style="color:var(--muted); font-size:.85rem; margin-bottom:10px;">
-          Importa un archivo `.json` de un solo personaje para añadirlo a tu lista actual.
-        </p>
+        <p style="color:var(--muted); font-size:.85rem; margin-bottom:10px;">Importa un archivo `.json` de un solo personaje para añadirlo a tu lista actual.</p>
         <div class="actions" style="margin-top:0">
-          <label for="importPjFile" class="btn-ghost" style="cursor:pointer;" onclick="this.blur()">Importar un Personaje</label>
+          <label for="importPjFile" class="btn-ghost" style="cursor:pointer;" onclick="this.blur()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Importar un Personaje
+          </label>
           <input type="file" id="importPjFile" accept=".json,application/json" style="display:none;" onchange="importarPersonajeIndividual(event)">
         </div>
       </div>
@@ -710,7 +876,10 @@
       <div class="detail-section">
         <h3>Zona de Peligro</h3>
         <div class="actions" style="margin-top:0">
-          <button class="btn-red" onclick="borrarTodo()">Borrar todos los datos</button>
+          <button class="btn-red" onclick="borrarTodo()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Borrar todos los datos
+          </button>
         </div>
       </div>
     </div>
@@ -745,31 +914,59 @@ function flash(msg, elId){
 function totalEnOro(p){ return (Number(p.platino)||0)*10 + (Number(p.oro)||0) + (Number(p.plata)||0)/10; }
 function formatOro(valor){ return valor.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2}) + ' mo'; }
 
+const SVG_ICONS = {
+  military: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>',
+  assassin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><circle cx="18" cy="18" r="3"/></svg>',
+  hunter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M20 4L4 20"/><circle cx="12" cy="12" r="3"/></svg>',
+  guard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  noble: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>',
+  pirate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8 17c1-2 3-3 4-3s3 1 4 3"/></svg>',
+  chaos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>',
+  dragon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-2 3-4 4-4 8 0 2 1 3 2 4l-2 6h8l-2-6c1-1 2-2 2-4 0-4-2-5-4-8z"/><circle cx="10" cy="9" r="0.8" fill="currentColor"/><circle cx="14" cy="9" r="0.8" fill="currentColor"/></svg>',
+  vampire: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 2 6 5 6 8c0 3 2 5 3 7 1 2 1 4 0 6 2-1 3-3 3-3s1 2 3 3c-1-2-1-4 0-6 1-2 3-4 3-7 0-3-2-6-6-6z"/><path d="M9 10h.01M15 10h.01"/></svg>',
+  slave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M7 10v6a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3v-6"/></svg>',
+  guild: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l5-5 5 5-5 5z"/><path d="M12 7l5-5 5 5-5 5z"/><path d="M7 17l5-5 5 5-5 5z"/></svg>',
+  hero: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>',
+  cult: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><circle cx="9" cy="8" r="1" fill="currentColor"/><circle cx="15" cy="8" r="1" fill="currentColor"/><path d="M10 13c0 2 1 3 2 3s2-1 2-3"/><path d="M8 22l4-4 4 4"/></svg>',
+  druid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10c-4 0-6 3-6 3s2 3 6 3c4 0 6-3 6-3s-2-3-6-3z"/><path d="M12 16c-2 0-4-1-4-1"/></svg>',
+  merchant: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-4 6 4 2v12h12V10l4-2-4-6z"/><path d="M9 22V12h6v10"/></svg>',
+  sailor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><path d="M12 8v14"/><path d="M5 12h14"/><path d="M8 18h8"/></svg>',
+  magic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.9 4.9l2.8 2.8"/><path d="M16.3 16.3l2.8 2.8"/><path d="M4.9 19.1l2.8-2.8"/><path d="M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg>',
+  coin: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>',
+  hp: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  swords: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>',
+  heal: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>'
+};
+
+function iconoMarca(clave){
+  const map = {
+    militar: SVG_ICONS.military, asesino: SVG_ICONS.assassin, cazador: SVG_ICONS.hunter,
+    guardia: SVG_ICONS.guard, nobleza: SVG_ICONS.noble, pirata: SVG_ICONS.pirate,
+    caos: SVG_ICONS.chaos, dragon: SVG_ICONS.dragon, vampiro: SVG_ICONS.vampire,
+    esclavo: SVG_ICONS.slave, gremio: SVG_ICONS.guild, heroe: SVG_ICONS.hero,
+    culto: SVG_ICONS.cult, druida: SVG_ICONS.druid, comerciante: SVG_ICONS.merchant,
+    marino: SVG_ICONS.sailor, magico: SVG_ICONS.magic
+  };
+  return map[clave] || SVG_ICONS.hero;
+}
+
 function calcularModificadores(){
   const attrs = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
   const mods = {};
-
   attrs.forEach(attr => {
     const val = parseInt(document.getElementById('det-' + attr).value) || 10;
     const mod = Math.floor((val - 10) / 2);
     mods[attr] = mod;
     document.getElementById('mod-' + attr).textContent = (mod >= 0 ? '+' : '') + mod;
   });
-
   const prof = parseInt(document.getElementById('det-prof').value) || 0;
-
   attrs.forEach(attr => {
     const isProf = document.getElementById('prof-sav-' + attr).checked;
     const total = mods[attr] + (isProf ? prof : 0);
     document.getElementById('det-sav-' + attr).value = (total >= 0 ? '+' : '') + total;
   });
-
-  const skills = {
-    acro: 'dex', anim: 'wis', arc: 'int', ath: 'str', dec: 'cha', his: 'int',
-    ins: 'wis', inti: 'cha', inv: 'int', med: 'wis', nat: 'int', per: 'wis',
-    act: 'cha', pers: 'cha', rel: 'int', sle: 'dex', ste: 'dex', sur: 'wis'
-  };
-
+  const skills = { acro:'dex', anim:'wis', arc:'int', ath:'str', dec:'cha', his:'int', ins:'wis', inti:'cha', inv:'int', med:'wis', nat:'int', per:'wis', act:'cha', pers:'cha', rel:'int', sle:'dex', ste:'dex', sur:'wis' };
   for (let skill in skills) {
     const attr = skills[skill];
     const isProf = document.getElementById('prof-skill-' + skill).checked;
@@ -789,24 +986,41 @@ function cambiarTab(tab){
 
 let personajeActualId = null;
 
+function getHPData(p){
+  const max = Number(p.hpMax) || 0;
+  let actual = p.hpActual;
+  if(actual === undefined || actual === null || actual === ''){
+    const partes = String(p.hp || '').split('/');
+    const a = parseInt(partes[0]) || 0;
+    const m = parseInt(partes[1]) || 0;
+    return { actual: a, max: m };
+  }
+  return { actual: Number(actual) || 0, max };
+}
+
 function renderListaPersonajes(){
   const cont = document.getElementById('lista-personajes'); const ps = getPersonajes();
   if(ps.length === 0){ cont.innerHTML = '<div class="empty" style="grid-column:1/-1">No hay personajes aún.</div>'; return; }
   cont.innerHTML = ps.map(p => {
     const claseNivel = [p.clase, p.nivel ? 'Nv. ' + p.nivel : ''].filter(Boolean).join(' · ');
+    const hp = getHPData(p);
     return `<div class="char-card" onclick="abrirPersonaje(${p.id})">
       <button class="del btn-red btn-sm" onclick="event.stopPropagation(); eliminarPersonaje(${p.id})">✕</button>
       <h3>${esc(p.nombre) || 'Sin nombre'}</h3>
       <div class="cls">${esc(claseNivel) || 'Sin clase'}${p.raza ? ' · ' + esc(p.raza) : ''}</div>
-      <div><span class="coin">${p.platino||0} mpl</span><span class="coin">${p.oro||0} mo</span><span class="coin">${p.plata||0} mp</span></div>
-      <div class="hp">HP ${esc(p.hp) || '—'} · CA ${esc(p.ca) || '—'}</div>
+      <div>
+        <span class="coin">${SVG_ICONS.coin}${p.platino||0} mpl</span>
+        <span class="coin">${SVG_ICONS.coin}${p.oro||0} mo</span>
+        <span class="coin">${SVG_ICONS.coin}${p.plata||0} mp</span>
+      </div>
+      <div class="hp">${SVG_ICONS.hp} HP ${hp.actual} / ${hp.max} · ${SVG_ICONS.shield} CA ${esc(p.ca) || '—'}</div>
     </div>`;
   }).join('');
 }
 
 function nuevoPersonaje(){
   const p = {
-    id: Date.now(), nombre:'', clase:'', nivel:'', raza:'', hp:'', ca:'', notas:'',
+    id: Date.now(), nombre:'', clase:'', nivel:'', raza:'', hpActual:0, hpMax:0, ca:'', notas:'',
     alineamiento:'', iniciativa:'', prof:'', genero:'', edad:'', altura:'', peso:'', ojos:'', piel:'', pelo:'', retrato:'',
     str:'', dex:'', con:'', int:'', wis:'', cha:'',
     profSav:{ str:false, dex:false, con:false, int:false, wis:false, cha:false },
@@ -823,7 +1037,7 @@ function nuevoPersonaje(){
 function cargarEjemplo(){
   const p = {
     id: Date.now(), nombre:'Kaelen Tormenta', clase:'Pícaro Arcano', nivel:3, raza:'Semielfo',
-    hp:'24/24', ca:'15', iniciativa:'+3', prof:'+2', genero:'Masculino', edad:'25', altura:'1.80m', peso:'75kg', ojos:'Verdes', piel:'Clara', pelo:'Negro', retrato:'',
+    hpActual:24, hpMax:24, ca:'15', iniciativa:'+3', prof:'+2', genero:'Masculino', edad:'25', altura:'1.80m', peso:'75kg', ojos:'Verdes', piel:'Clara', pelo:'Negro', retrato:'',
     notas:'Criminal buscando redención.', alineamiento:'Neutral',
     str:10, dex:16, con:12, int:14, wis:10, cha:14,
     profSav:{ str:false, dex:true, con:false, int:false, wis:false, cha:false },
@@ -851,7 +1065,7 @@ function cargarEjemplo(){
       { nombre:'Asalto del Loto Negro', nivel:1, escuela:'Ilusión', tiempo:'Especial', alcance:'Personal', duracion:'1 minuto', componentes:'V, S, M', fuente:'Compendium', desc:'3 golpes con efectos.' },
       { nombre:'Velo de Sombra', nivel:1, escuela:'Ilusión', tiempo:'1 acción', alcance:'Personal', duracion:'Concentración, 1 hora', componentes:'V, S', fuente:'Mirt\'s Guide', desc:'Ventaja en Sigilo.' }
     ],
-    marcas:[ { icono:'🎭', nombre:'Tatuaje del Gremio', desc:'Símbolo del Gremio en el antebrazo.' } ]
+    marcas:[ { icono:'gremio', nombre:'Tatuaje del Gremio', desc:'Símbolo del Gremio en el antebrazo.' } ]
   };
   const ps = getPersonajes(); ps.unshift(p); setPersonajes(ps); abrirPersonaje(p.id); flash('Personaje de ejemplo cargado');
 }
@@ -859,13 +1073,10 @@ function cargarEjemplo(){
 function abrirPersonaje(id){
   personajeActualId = id; const p = getPersonajes().find(x => x.id === id); if(!p) return;
   document.getElementById('vista-lista').classList.add('hidden'); document.getElementById('vista-detalle').classList.remove('hidden');
-  
-  const campos = ['nombre-input','clase','nivel','raza','hp','ca','iniciativa','prof','genero','edad','altura','peso','ojos','piel','pelo','alineamiento','notas','retrato',
-                  'str','dex','con','int','wis','cha',
-                  'speed','fly','climb','swim','vision','percepcion','inspiracion','agotamiento','condiciones','sentidos',
-                  'rasgos','competencias','personalidad','ideal','vinculo','defecto','rasgo-trasfondo','baratija','historia',
-                  'aliados','grupos','spell-abil','spell-atk','spell-dc','spell-slots','dano-hecho','dano-recibido','platino','oro','plata'];
-  
+  const campos = ['nombre-input','clase','nivel','raza','ca','iniciativa','prof','genero','edad','altura','peso','ojos','piel','pelo','alineamiento','notas','retrato',
+                  'str','dex','con','int','wis','cha','speed','fly','climb','swim','vision','percepcion','inspiracion','agotamiento','condiciones','sentidos',
+                  'rasgos','competencias','personalidad','ideal','vinculo','defecto','rasgo-trasfondo','baratija','historia','aliados','grupos',
+                  'spell-abil','spell-atk','spell-dc','spell-slots','dano-hecho','dano-recibido','platino','oro','plata'];
   campos.forEach(campo => {
     const el = document.getElementById('det-' + campo);
     if(el) {
@@ -881,23 +1092,48 @@ function abrirPersonaje(id){
     }
   });
   document.getElementById('det-nombre').textContent = p.nombre || '';
-
-  if(p.profSav){
-    for(let key in p.profSav){
-      const el = document.getElementById('prof-sav-' + key);
-      if(el) el.checked = p.profSav[key];
-    }
-  }
-
-  if(p.profSkills){
-    for(let key in p.profSkills){
-      const el = document.getElementById('prof-skill-' + key);
-      if(el) el.checked = p.profSkills[key];
-    }
-  }
-
+  const hp = getHPData(p);
+  document.getElementById('det-hp-actual').value = hp.actual;
+  document.getElementById('det-hp-max').value = hp.max;
+  actualizarBarraHP();
+  if(p.profSav){ for(let key in p.profSav){ const el = document.getElementById('prof-sav-' + key); if(el) el.checked = p.profSav[key]; } }
+  if(p.profSkills){ for(let key in p.profSkills){ const el = document.getElementById('prof-skill-' + key); if(el) el.checked = p.profSkills[key]; } }
   calcularModificadores();
   renderItems('inventario'); renderItems('armas'); renderItems('hechizos'); renderItems('marcas'); renderLog();
+}
+
+function actualizarBarraHP(){
+  const actual = parseInt(document.getElementById('det-hp-actual').value) || 0;
+  const max = parseInt(document.getElementById('det-hp-max').value) || 0;
+  const bar = document.getElementById('hp-bar-fill');
+  const txt = document.getElementById('hp-bar-text');
+  if(!bar || !txt) return;
+  let pct = 0;
+  if(max > 0) pct = Math.max(0, Math.min(100, (actual / max) * 100));
+  bar.style.width = pct + '%';
+  bar.classList.remove('high', 'medium', 'low', 'dead');
+  if(actual <= 0) bar.classList.add('dead');
+  else if(pct > 60) bar.classList.add('high');
+  else if(pct > 30) bar.classList.add('medium');
+  else bar.classList.add('low');
+  txt.textContent = actual + ' / ' + max;
+}
+
+function ajustarHP(cant){
+  const el = document.getElementById('det-hp-actual');
+  const max = parseInt(document.getElementById('det-hp-max').value) || 0;
+  let nuevo = (parseInt(el.value) || 0) + cant;
+  if(nuevo < 0) nuevo = 0;
+  if(max > 0 && nuevo > max) nuevo = max;
+  el.value = nuevo;
+  actualizarPersonaje(); actualizarBarraHP();
+}
+
+function restaurarHP(){
+  const max = parseInt(document.getElementById('det-hp-max').value) || 0;
+  document.getElementById('det-hp-actual').value = max;
+  actualizarPersonaje(); actualizarBarraHP();
+  flash('Vida restaurada');
 }
 
 function volverLista(){ personajeActualId = null; document.getElementById('vista-detalle').classList.add('hidden'); document.getElementById('vista-lista').classList.remove('hidden'); renderListaPersonajes(); }
@@ -907,13 +1143,10 @@ function eliminarPersonaje(id){ if(!confirm('¿Eliminar este personaje?')) retur
 function actualizarPersonaje(){
   if(personajeActualId == null) return; const ps = getPersonajes(); const idx = ps.findIndex(p => p.id === personajeActualId); if(idx === -1) return;
   const p = ps[idx];
-  
-  const campos = ['nombre-input','clase','nivel','raza','hp','ca','iniciativa','prof','genero','edad','altura','peso','ojos','piel','pelo','alineamiento','notas','retrato',
-                  'str','dex','con','int','wis','cha',
-                  'speed','fly','climb','swim','vision','percepcion','inspiracion','agotamiento','condiciones','sentidos',
-                  'rasgos','competencias','personalidad','ideal','vinculo','defecto','rasgo-trasfondo','baratija','historia',
-                  'aliados','grupos','spell-abil','spell-atk','spell-dc','spell-slots','platino','oro','plata'];
-
+  const campos = ['nombre-input','clase','nivel','raza','ca','iniciativa','prof','genero','edad','altura','peso','ojos','piel','pelo','alineamiento','notas','retrato',
+                  'str','dex','con','int','wis','cha','speed','fly','climb','swim','vision','percepcion','inspiracion','agotamiento','condiciones','sentidos',
+                  'rasgos','competencias','personalidad','ideal','vinculo','defecto','rasgo-trasfondo','baratija','historia','aliados','grupos',
+                  'spell-abil','spell-atk','spell-dc','spell-slots','platino','oro','plata'];
   campos.forEach(campo => {
     const el = document.getElementById('det-' + campo);
     if(el) {
@@ -928,17 +1161,12 @@ function actualizarPersonaje(){
       else p[key] = el.value;
     }
   });
-
+  p.hpActual = parseInt(document.getElementById('det-hp-actual').value) || 0;
+  p.hpMax = parseInt(document.getElementById('det-hp-max').value) || 0;
   if(!p.profSav) p.profSav = {};
-  ['str','dex','con','int','wis','cha'].forEach(attr => {
-    p.profSav[attr] = document.getElementById('prof-sav-' + attr).checked;
-  });
-
+  ['str','dex','con','int','wis','cha'].forEach(attr => { p.profSav[attr] = document.getElementById('prof-sav-' + attr).checked; });
   if(!p.profSkills) p.profSkills = {};
-  ['acro','anim','arc','ath','dec','his','ins','inti','inv','med','nat','per','act','pers','rel','sle','ste','sur'].forEach(skill => {
-    p.profSkills[skill] = document.getElementById('prof-skill-' + skill).checked;
-  });
-
+  ['acro','anim','arc','ath','dec','his','ins','inti','inv','med','nat','per','act','pers','rel','sle','ste','sur'].forEach(skill => { p.profSkills[skill] = document.getElementById('prof-skill-' + skill).checked; });
   ps[idx] = p; setPersonajes(ps); document.getElementById('det-nombre').textContent = p.nombre || ''; flash('Guardado');
 }
 
@@ -949,10 +1177,14 @@ function agregarLog(){
   const p = ps[idx]; if(!p.log) p.log = [];
   p.log.unshift({ tipo, cantidad, nota, fecha: new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit'}) });
   if(tipo === 'hecho') p.danoHecho = (p.danoHecho || 0) + cantidad;
-  if(tipo === 'recibido') p.danoRecibido = (p.danoRecibido || 0) + cantidad;
+  if(tipo === 'recibido'){ p.danoRecibido = (p.danoRecibido || 0) + cantidad; p.hpActual = Math.max(0, (p.hpActual || 0) - cantidad); }
+  if(tipo === 'curado'){ p.hpActual = Math.min(p.hpMax || 0, (p.hpActual || 0) + cantidad); }
   ps[idx] = p; setPersonajes(ps);
   document.getElementById('log-cantidad').value = ''; document.getElementById('log-nota').value = '';
-  document.getElementById('det-dano-hecho').value = p.danoHecho || 0; document.getElementById('det-dano-recibido').value = p.danoRecibido || 0;
+  document.getElementById('det-dano-hecho').value = p.danoHecho || 0;
+  document.getElementById('det-dano-recibido').value = p.danoRecibido || 0;
+  document.getElementById('det-hp-actual').value = p.hpActual || 0;
+  actualizarBarraHP();
   renderLog(); flash('Registrado');
 }
 
@@ -964,7 +1196,8 @@ function eliminarEntradaLog(index){
     if(entrada.tipo === 'recibido') p.danoRecibido = Math.max(0, (p.danoRecibido || 0) - entrada.cantidad);
   }
   p.log.splice(index, 1); ps[idx] = p; setPersonajes(ps);
-  document.getElementById('det-dano-hecho').value = p.danoHecho || 0; document.getElementById('det-dano-recibido').value = p.danoRecibido || 0;
+  document.getElementById('det-dano-hecho').value = p.danoHecho || 0;
+  document.getElementById('det-dano-recibido').value = p.danoRecibido || 0;
   renderLog(); flash('Entrada eliminada');
 }
 
@@ -972,11 +1205,11 @@ function renderLog(){
   const cont = document.getElementById('lista-log'); const p = getPersonajes().find(x => x.id === personajeActualId);
   if(!p || !p.log || p.log.length === 0){ cont.innerHTML = '<li style="justify-content:center;color:var(--muted);font-style:italic;padding:10px">Sin registros recientes</li>'; return; }
   cont.innerHTML = p.log.map((l, i) => {
-    let prefix = ''; let cls = '';
-    if(l.tipo === 'hecho') { prefix = '⚔️ Realizado'; cls = 'log-dmg'; }
-    if(l.tipo === 'recibido') { prefix = '🛡️ Recibido'; cls = 'log-dmg'; }
-    if(l.tipo === 'curado') { prefix = '💚 Curación'; cls = 'log-heal'; }
-    return `<li><span><small style="color:var(--muted)">${l.fecha}</small> ${prefix} ${l.nota ? '- ' + esc(l.nota) : ''}</span><div style="display:flex; align-items:center; gap:8px;"><span class="${cls}">${l.tipo === 'curado' ? '+' : '-'}${l.cantidad}</span><button class="btn-del-log" onclick="eliminarEntradaLog(${i})" title="Eliminar entrada">✕</button></div></li>`;
+    let icon = '', cls = '', label = '';
+    if(l.tipo === 'hecho') { icon = SVG_ICONS.swords; cls = 'log-dmg'; label = 'Realizado'; }
+    if(l.tipo === 'recibido') { icon = SVG_ICONS.shield; cls = 'log-dmg'; label = 'Recibido'; }
+    if(l.tipo === 'curado') { icon = SVG_ICONS.heal; cls = 'log-heal'; label = 'Curación'; }
+    return `<li><span><small style="color:var(--muted)">${l.fecha}</small> <span style="display:inline-flex; align-items:center; gap:4px;">${icon} ${label}</span> ${l.nota ? '- ' + esc(l.nota) : ''}</span><div style="display:flex; align-items:center; gap:8px;"><span class="${cls}">${l.tipo === 'curado' ? '+' : '-'}${l.cantidad}</span><button class="btn-del-log" onclick="eliminarEntradaLog(${i})" title="Eliminar entrada">✕</button></div></li>`;
   }).join('');
 }
 
@@ -994,34 +1227,91 @@ function renderItems(tipo){
       if(tipo === 'armas'){ const partes = []; if(it.dano) partes.push(`Daño: ${esc(it.dano)}`); if(it.rango) partes.push(`Rango: ${esc(it.rango)}`); if(it.tipoDano) partes.push(`Tipo: ${esc(it.tipoDano)}`); if(it.bonif) partes.push(`Ataque: ${esc(it.bonif)}`); if(partes.length) meta = `<span class="item-meta">${partes.join(' · ')}</span>`; }
       if(tipo === 'hechizos'){ const partes = []; if(it.nivel) partes.push(it.nivel == 0 ? 'Truco' : `Nivel ${esc(it.nivel)}`); if(it.escuela) partes.push(esc(it.escuela)); if(it.tiempo) partes.push(`Tiempo: ${esc(it.tiempo)}`); if(it.alcance) partes.push(`Alcance: ${esc(it.alcance)}`); if(it.duracion) partes.push(`Duración: ${esc(it.duracion)}`); if(it.componentes) partes.push(`Comp: ${esc(it.componentes)}`); if(it.fuente) partes.push(`Fuente: ${esc(it.fuente)}`); if(partes.length) meta = `<span class="item-meta">${partes.join(' · ')}</span>`; }
       if(tipo === 'marcas'){ meta = `<span class="item-meta">${esc(it.desc)}</span>`; }
-
       const desc = (it.desc && tipo !== 'marcas') ? `<span class="item-desc">${esc(it.desc)}</span>` : '';
       let nombreDisplay = esc(it.nombre);
-      if(tipo === 'marcas') nombreDisplay = `<span style="font-size:1.2rem; margin-right:5px">${esc(it.icono)}</span> ${esc(it.nombre)}`;
+      if(tipo === 'marcas') nombreDisplay = `<span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:20px; height:20px; color:var(--gold);">${iconoMarca(it.icono)}</span> ${esc(it.nombre)}</span>`;
       if(tipo === 'hechizos' && it.nivel == 0) nombreDisplay += ' <span class="badge badge-cantrip">Truco</span>';
       else if(tipo === 'hechizos' && it.nivel == 1) nombreDisplay += ' <span class="badge badge-level1">Nv 1</span>';
-
-      return `<li><div class="item-body"><span class="item-name"><b>${nombreDisplay}</b></span>${meta}${desc}</div><div class="item-actions"><button class="btn-red btn-sm" onclick="eliminarItem('${tipo}', ${i})">✕</button></div></li>`;
+      return `<li><div class="item-body"><span class="item-name"><b>${nombreDisplay}</b></span>${meta}${desc}</div><div class="item-actions">
+        <button class="btn-blue btn-icon" onclick="editarItem('${tipo}', ${i})" title="Editar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <button class="btn-red btn-icon" onclick="eliminarItem('${tipo}', ${i})" title="Eliminar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div></li>`;
     }).join('');
   }
   if(tipo === 'inventario'){ const totalKg = calcularPesoTotal(); const totalLb = totalKg * 2.20462; document.getElementById('total-peso').textContent = 'Peso total: ' + totalKg.toLocaleString('es-ES', {maximumFractionDigits:2}) + ' kg / ' + totalLb.toLocaleString('es-ES', {maximumFractionDigits:2}) + ' lb'; }
 }
 
-function agregarItem(tipo){
-  if(personajeActualId == null) return; let nombre; const extra = {};
-  if(tipo === 'inventario'){ nombre = document.getElementById('inv-nombre').value.trim(); if(!nombre) return; extra.cant = parseInt(document.getElementById('inv-cant').value) || 1; extra.peso = parseFloat(document.getElementById('inv-peso').value) || 0; extra.desc = document.getElementById('inv-desc').value.trim(); ['inv-nombre','inv-desc'].forEach(id => document.getElementById(id).value = ''); document.getElementById('inv-cant').value = 1; document.getElementById('inv-peso').value = ''; }
-  else if(tipo === 'armas'){ nombre = document.getElementById('arma-nombre').value.trim(); if(!nombre) return; extra.dano = document.getElementById('arma-dano').value.trim(); extra.rango = document.getElementById('arma-rango').value.trim(); extra.tipoDano = document.getElementById('arma-tipo').value.trim(); extra.bonif = document.getElementById('arma-bonif').value.trim(); extra.desc = document.getElementById('arma-desc').value.trim(); ['arma-nombre','arma-dano','arma-rango','arma-tipo','arma-bonif','arma-desc'].forEach(id => document.getElementById(id).value = ''); }
-  else if(tipo === 'hechizos'){ nombre = document.getElementById('hechizo-nombre').value.trim(); if(!nombre) return; extra.nivel = document.getElementById('hechizo-nivel').value.trim(); extra.escuela = document.getElementById('hechizo-escuela').value.trim(); extra.tiempo = document.getElementById('hechizo-tiempo').value.trim(); extra.alcance = document.getElementById('hechizo-alcance').value.trim(); extra.duracion = document.getElementById('hechizo-duracion').value.trim(); extra.componentes = document.getElementById('hechizo-componentes').value.trim(); extra.fuente = document.getElementById('hechizo-fuente').value.trim(); extra.desc = document.getElementById('hechizo-desc').value.trim(); ['hechizo-nombre','hechizo-nivel','hechizo-escuela','hechizo-tiempo','hechizo-alcance','hechizo-duracion','hechizo-componentes','hechizo-fuente','hechizo-desc'].forEach(id => document.getElementById(id).value = ''); }
-  else if(tipo === 'marcas'){ const select = document.getElementById('marca-icono'); extra.icono = select.value; nombre = document.getElementById('marca-nombre').value.trim(); if(!nombre) return; extra.desc = document.getElementById('marca-desc').value.trim(); ['marca-nombre','marca-desc'].forEach(id => document.getElementById(id).value = ''); }
-  const arr = getItemLista(tipo).slice(); arr.push({ nombre, ...extra }); setItemLista(tipo, arr); renderItems(tipo); flash('Añadido');
+function abrirFormulario(tipo, index){
+  const form = document.getElementById('form-' + tipo);
+  const title = document.getElementById('form-title-' + tipo);
+  const editIdx = document.getElementById('edit-index-' + tipo);
+  form.classList.add('active');
+  if(index !== undefined && index >= 0){
+    title.textContent = 'Editar';
+    editIdx.value = index;
+    const item = getItemLista(tipo)[index];
+    if(!item) return;
+    if(tipo === 'inventario'){ document.getElementById('inv-nombre').value = item.nombre || ''; document.getElementById('inv-cant').value = item.cant || 1; document.getElementById('inv-peso').value = item.peso || ''; document.getElementById('inv-desc').value = item.desc || ''; }
+    else if(tipo === 'armas'){ document.getElementById('arma-nombre').value = item.nombre || ''; document.getElementById('arma-dano').value = item.dano || ''; document.getElementById('arma-rango').value = item.rango || ''; document.getElementById('arma-tipo').value = item.tipoDano || ''; document.getElementById('arma-bonif').value = item.bonif || ''; document.getElementById('arma-desc').value = item.desc || ''; }
+    else if(tipo === 'hechizos'){ document.getElementById('hechizo-nombre').value = item.nombre || ''; document.getElementById('hechizo-nivel').value = item.nivel || ''; document.getElementById('hechizo-escuela').value = item.escuela || ''; document.getElementById('hechizo-tiempo').value = item.tiempo || ''; document.getElementById('hechizo-alcance').value = item.alcance || ''; document.getElementById('hechizo-duracion').value = item.duracion || ''; document.getElementById('hechizo-componentes').value = item.componentes || ''; document.getElementById('hechizo-fuente').value = item.fuente || ''; document.getElementById('hechizo-desc').value = item.desc || ''; }
+    else if(tipo === 'marcas'){ document.getElementById('marca-icono').value = item.icono || 'gremio'; document.getElementById('marca-nombre').value = item.nombre || ''; document.getElementById('marca-desc').value = item.desc || ''; }
+  } else {
+    title.textContent = 'Añadir';
+    editIdx.value = -1;
+    if(tipo === 'inventario'){ document.getElementById('inv-nombre').value = ''; document.getElementById('inv-cant').value = 1; document.getElementById('inv-peso').value = ''; document.getElementById('inv-desc').value = ''; }
+    else if(tipo === 'armas'){ ['arma-nombre','arma-dano','arma-rango','arma-tipo','arma-bonif','arma-desc'].forEach(id => document.getElementById(id).value = ''); }
+    else if(tipo === 'hechizos'){ ['hechizo-nombre','hechizo-nivel','hechizo-escuela','hechizo-tiempo','hechizo-alcance','hechizo-duracion','hechizo-componentes','hechizo-fuente','hechizo-desc'].forEach(id => document.getElementById(id).value = ''); }
+    else if(tipo === 'marcas'){ document.getElementById('marca-icono').value = 'gremio'; document.getElementById('marca-nombre').value = ''; document.getElementById('marca-desc').value = ''; }
+  }
+  form.scrollIntoView({behavior:'smooth', block:'center'});
+  setTimeout(() => {
+    if(tipo === 'inventario') document.getElementById('inv-nombre').focus();
+    else if(tipo === 'armas') document.getElementById('arma-nombre').focus();
+    else if(tipo === 'hechizos') document.getElementById('hechizo-nombre').focus();
+    else if(tipo === 'marcas') document.getElementById('marca-nombre').focus();
+  }, 100);
 }
 
-function eliminarItem(tipo, index){ const arr = getItemLista(tipo).slice(); arr.splice(index, 1); setItemLista(tipo, arr); renderItems(tipo); }
+function cancelarEdicion(tipo){
+  document.getElementById('form-' + tipo).classList.remove('active');
+  document.getElementById('edit-index-' + tipo).value = -1;
+}
+
+function editarItem(tipo, index){ abrirFormulario(tipo, index); }
+
+function guardarItem(tipo){
+  const editIdx = parseInt(document.getElementById('edit-index-' + tipo).value);
+  let nombre; const extra = {};
+  if(tipo === 'inventario'){ nombre = document.getElementById('inv-nombre').value.trim(); if(!nombre) return; extra.cant = parseInt(document.getElementById('inv-cant').value) || 1; extra.peso = parseFloat(document.getElementById('inv-peso').value) || 0; extra.desc = document.getElementById('inv-desc').value.trim(); }
+  else if(tipo === 'armas'){ nombre = document.getElementById('arma-nombre').value.trim(); if(!nombre) return; extra.dano = document.getElementById('arma-dano').value.trim(); extra.rango = document.getElementById('arma-rango').value.trim(); extra.tipoDano = document.getElementById('arma-tipo').value.trim(); extra.bonif = document.getElementById('arma-bonif').value.trim(); extra.desc = document.getElementById('arma-desc').value.trim(); }
+  else if(tipo === 'hechizos'){ nombre = document.getElementById('hechizo-nombre').value.trim(); if(!nombre) return; extra.nivel = document.getElementById('hechizo-nivel').value.trim(); extra.escuela = document.getElementById('hechizo-escuela').value.trim(); extra.tiempo = document.getElementById('hechizo-tiempo').value.trim(); extra.alcance = document.getElementById('hechizo-alcance').value.trim(); extra.duracion = document.getElementById('hechizo-duracion').value.trim(); extra.componentes = document.getElementById('hechizo-componentes').value.trim(); extra.fuente = document.getElementById('hechizo-fuente').value.trim(); extra.desc = document.getElementById('hechizo-desc').value.trim(); }
+  else if(tipo === 'marcas'){ const select = document.getElementById('marca-icono'); extra.icono = select.value; nombre = document.getElementById('marca-nombre').value.trim(); if(!nombre) return; extra.desc = document.getElementById('marca-desc').value.trim(); }
+  const arr = getItemLista(tipo).slice();
+  if(editIdx >= 0 && editIdx < arr.length){ arr[editIdx] = { nombre, ...extra }; flash('Actualizado'); }
+  else { arr.push({ nombre, ...extra }); flash('Añadido'); }
+  setItemLista(tipo, arr); renderItems(tipo);
+  cancelarEdicion(tipo);
+}
+
+function eliminarItem(tipo, index){ if(!confirm('¿Eliminar este elemento?')) return; const arr = getItemLista(tipo).slice(); arr.splice(index, 1); setItemLista(tipo, arr); renderItems(tipo); }
 
 function renderEstadisticas(){
-  const cont = document.getElementById('tabla-stats'); const ps = getPersonajes();
-  if(ps.length === 0){ cont.innerHTML = '<div class="empty">No hay personajes para comparar todavía.</div>'; return; }
+  const cont = document.getElementById('tabla-stats'); const resumen = document.getElementById('resumen-global'); const ps = getPersonajes();
+  if(ps.length === 0){ cont.innerHTML = '<div class="empty">No hay personajes para comparar todavía.</div>'; resumen.innerHTML = ''; return; }
   const filas = ps.map(p => ({ id: p.id, nombre: p.nombre || 'Sin nombre', clase: p.clase || '', nivel: p.nivel || '', dinero: totalEnOro(p), danoHecho: Number(p.danoHecho) || 0, danoRecibido: Number(p.danoRecibido) || 0, armas: (p.armas || []).length, hechizos: (p.hechizos || []).length }));
+  const totalDinero = filas.reduce((s,f)=>s+f.dinero,0);
+  const totalHecho = filas.reduce((s,f)=>s+f.danoHecho,0);
+  const totalRecibido = filas.reduce((s,f)=>s+f.danoRecibido,0);
+  resumen.innerHTML = `
+    <div class="summary-card"><div class="sc-value">${ps.length}</div><div class="sc-label">Personajes</div></div>
+    <div class="summary-card"><div class="sc-value">${formatOro(totalDinero)}</div><div class="sc-label">Tesoro total</div></div>
+    <div class="summary-card"><div class="sc-value">${totalHecho}</div><div class="sc-label">Daño realizado</div></div>
+    <div class="summary-card"><div class="sc-value">${totalRecibido}</div><div class="sc-label">Daño recibido</div></div>
+  `;
   function rankear(arr, key){ const ordenados = [...arr].sort((a,b) => b[key]-a[key]); const mapa = {}; ordenados.forEach((f, i) => { mapa[f.id] = i + 1; }); return mapa; }
   const rankDinero = rankear(filas, 'dinero'); const rankHecho = rankear(filas, 'danoHecho'); const rankRecibido = rankear(filas, 'danoRecibido');
   const mediaDinero = filas.reduce((s,f)=>s+f.dinero,0)/filas.length; const mediaHecho = filas.reduce((s,f)=>s+f.danoHecho,0)/filas.length; const mediaRecibido = filas.reduce((s,f)=>s+f.danoRecibido,0)/filas.length;
@@ -1039,41 +1329,19 @@ function exportar(){ const data = { personajes: getPersonajes(), exportado: new 
 function importar(ev){
   const file = ev.target.files[0];
   if(!file){ return; }
-  
   const reader = new FileReader();
   reader.onload = e => {
     try {
       const data = JSON.parse(e.target.result);
-      
-      if (!data || !Array.isArray(data.personajes)) {
-        throw new Error('El archivo no es una campaña válida. Asegúrate de que sea un archivo exportado desde el botón "Exportar Campaña" (debe contener una lista de personajes).');
-      }
-      
+      if (!data || !Array.isArray(data.personajes)) { throw new Error('El archivo no es una campaña válida.'); }
       const persImport = data.personajes;
-      
-      if (persImport.length === 0) {
-        throw new Error('El archivo de campaña está vacío.');
-      }
-
-      const reemplazar = confirm(
-        '¿Cómo quieres importar esta campaña?\n\n' +
-        'Aceptar = Reemplazar todos los personajes actuales.\n' +
-        'Cancelar = Cancelar la importación (no se hará nada).'
-      );
-
-      if (!reemplazar) {
-        ev.target.value = '';
-        return;
-      }
-
+      if (persImport.length === 0) { throw new Error('El archivo de campaña está vacío.'); }
+      const reemplazar = confirm('¿Reemplazar todos los personajes actuales?\n\nAceptar = Reemplazar\nCancelar = Cancelar importación');
+      if (!reemplazar) { ev.target.value = ''; return; }
       setPersonajes(persImport);
       renderListaPersonajes();
-      alert('Campaña importada correctamente. Se han cargado ' + persImport.length + ' personaje/s.');
-      
-    } catch(err){
-      alert('Error al importar: ' + err.message);
-    }
-    
+      alert('Campaña importada. ' + persImport.length + ' personaje/s cargado/s.');
+    } catch(err){ alert('Error al importar: ' + err.message); }
     ev.target.value = '';
   };
   reader.readAsText(file);
@@ -1085,7 +1353,6 @@ function exportarPersonajeIndividual() {
   if (personajeActualId == null) return;
   const p = getPersonajes().find(x => x.id === personajeActualId);
   if (!p) return;
-  
   const blob = new Blob([JSON.stringify(p, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -1101,27 +1368,18 @@ function exportarPersonajeIndividual() {
 function importarPersonajeIndividual(ev) {
   const file = ev.target.files[0];
   if (!file) return;
-  
   const reader = new FileReader();
   reader.onload = e => {
     try {
       const p = JSON.parse(e.target.result);
-      
-      if (!p || p.id === undefined || p.nombre === undefined || p.personajes !== undefined) {
-        throw new Error('El archivo no parece ser un personaje válido. Asegúrate de que sea un archivo exportado con "Exportar este PJ".');
-      }
-      
+      if (!p || p.id === undefined || p.nombre === undefined || p.personajes !== undefined) { throw new Error('El archivo no parece ser un personaje válido.'); }
       const nuevoP = { ...p, id: Date.now() };
-      
       const ps = getPersonajes();
       ps.unshift(nuevoP);
       setPersonajes(ps);
-      
       alert('Personaje importado correctamente.');
       volverLista();
-    } catch(err) {
-      alert('Error al importar el personaje: ' + err.message);
-    }
+    } catch(err) { alert('Error al importar el personaje: ' + err.message); }
   };
   reader.readAsText(file);
   ev.target.value = '';
@@ -1131,26 +1389,19 @@ function reproducirSonidoDado() {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return;
-    
     const ctx = new AudioContext();
     const osc = ctx.createOscillator();
     const gainNode = ctx.createGain();
-    
     osc.connect(gainNode);
     gainNode.connect(ctx.destination);
-    
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(150, ctx.currentTime);
     osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.1);
-    
     gainNode.gain.setValueAtTime(0.3, ctx.currentTime);
     gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
-    
     osc.start(ctx.currentTime);
     osc.stop(ctx.currentTime + 0.1);
-  } catch(e) {
-    console.log('Audio no soportado');
-  }
+  } catch(e) {}
 }
 
 let dadoActual = 20;
@@ -1161,9 +1412,7 @@ function seleccionarDado(caras) {
   dadoActual = caras;
   document.querySelectorAll('.btn-dice').forEach(btn => {
     btn.classList.remove('active');
-    if(parseInt(btn.dataset.caras) === caras) {
-      btn.classList.add('active');
-    }
+    if(parseInt(btn.dataset.caras) === caras) { btn.classList.add('active'); }
   });
   if(caras === 100) {
     document.getElementById('dice-modo-activo').textContent = 'Modo actual: Porcentaje (d100)';
@@ -1176,19 +1425,14 @@ function seleccionarModo(modo) {
   modoActual = modo;
   document.querySelectorAll('.modo-btn').forEach(btn => {
     btn.classList.remove('active');
-    if(btn.dataset.modo === modo) {
-      btn.classList.add('active');
-    }
+    if(btn.dataset.modo === modo) { btn.classList.add('active'); }
   });
   actualizarModoTexto();
 }
 
 function actualizarModoTexto() {
   const el = document.getElementById('dice-modo-activo');
-  if(dadoActual === 100) {
-    el.textContent = 'Modo actual: Porcentaje (d100)';
-    return;
-  }
+  if(dadoActual === 100) { el.textContent = 'Modo actual: Porcentaje (d100)'; return; }
   let txt = '';
   if(modoActual === 'normal') txt = 'Normal (1 tirada)';
   else if(modoActual === 'ventaja') txt = 'Ventaja (2 tiradas, se elige la mejor)';
@@ -1196,107 +1440,60 @@ function actualizarModoTexto() {
   el.textContent = 'Modo actual: ' + txt;
 }
 
-function setModificador(val) {
-  document.getElementById('dice-mod').value = val;
-}
+function setModificador(val) { document.getElementById('dice-mod').value = val; }
 
 function tirarDado() {
   const cant = parseInt(document.getElementById('dice-cant').value) || 1;
   const mod = parseInt(document.getElementById('dice-mod').value) || 0;
-  
   const resNum = document.getElementById('dice-num');
   const resDetail = document.getElementById('dice-detail');
   const resBox = document.getElementById('dice-resultado');
   const btnTirar = document.getElementById('btn-tirar');
-  
   btnTirar.disabled = true;
   resBox.classList.add('rolling');
   resBox.classList.remove('natural-20', 'natural-1', 'con-ventaja', 'con-desventaja');
-  
   const usarVentaja = modoActual === 'ventaja' && dadoActual !== 100;
   const usarDesventaja = modoActual === 'desventaja' && dadoActual !== 100;
-  
   setTimeout(() => {
-    let tiradas = [];
-    let tiradas2 = [];
-    let total = 0;
-    let total2 = 0;
-    
-    for(let i=0; i<cant; i++) {
-      const t = Math.floor(Math.random() * dadoActual) + 1;
-      tiradas.push(t);
-      total += t;
-    }
-    
-    if(usarVentaja || usarDesventaja) {
-      for(let i=0; i<cant; i++) {
-        const t = Math.floor(Math.random() * dadoActual) + 1;
-        tiradas2.push(t);
-        total2 += t;
-      }
-    }
-    
+    let tiradas = []; let tiradas2 = []; let total = 0; let total2 = 0;
+    for(let i=0; i<cant; i++) { const t = Math.floor(Math.random() * dadoActual) + 1; tiradas.push(t); total += t; }
+    if(usarVentaja || usarDesventaja) { for(let i=0; i<cant; i++) { const t = Math.floor(Math.random() * dadoActual) + 1; tiradas2.push(t); total2 += t; } }
     resBox.classList.remove('rolling');
-    
     let totalFinal = total + mod;
     let detalleHTML = '';
-    
     if(usarVentaja || usarDesventaja) {
       const esVentaja = usarVentaja;
       const elegido = esVentaja ? Math.max(total, total2) : Math.min(total, total2);
       const descartado = esVentaja ? Math.min(total, total2) : Math.max(total, total2);
       const tiradasElegidas = esVentaja ? (total >= total2 ? tiradas : tiradas2) : (total <= total2 ? tiradas : tiradas2);
       const tiradasDescartadas = esVentaja ? (total >= total2 ? tiradas2 : tiradas) : (total <= total2 ? tiradas2 : tiradas);
-      
       totalFinal = elegido + mod;
       resNum.textContent = totalFinal;
-      
-      const baseTxt = `${cant}d${dadoActual}`;
       const modTxt = mod !== 0 ? ` ${mod >= 0 ? '+' : '-'} ${Math.abs(mod)}` : '';
-      
-      detalleHTML = `<span class="descartada">[${tiradasDescartadas.join(', ')}] = ${descartado}</span> vs ` +
-                    `<span class="elegida">[${tiradasElegidas.join(', ')}] = ${elegido}</span>` +
-                    `${modTxt} → ${totalFinal}`;
-      
+      detalleHTML = `<span class="descartada">[${tiradasDescartadas.join(', ')}] = ${descartado}</span> vs <span class="elegida">[${tiradasElegidas.join(', ')}] = ${elegido}</span>${modTxt} → ${totalFinal}`;
       resBox.classList.add(esVentaja ? 'con-ventaja' : 'con-desventaja');
     } else {
       resNum.textContent = totalFinal;
       detalleHTML = `${cant}d${dadoActual} [${tiradas.join(', ')}]`;
       if (mod !== 0) detalleHTML += ` ${mod >= 0 ? '+' : '-'} ${Math.abs(mod)}`;
     }
-    
-    let critico = false;
-    let pifia = false;
-    
+    let critico = false; let pifia = false;
     if (dadoActual === 20 && cant === 1) {
       let tiradaElegida;
       if(usarVentaja) tiradaElegida = Math.max(tiradas[0], tiradas2[0]);
       else if(usarDesventaja) tiradaElegida = Math.min(tiradas[0], tiradas2[0]);
       else tiradaElegida = tiradas[0];
-      
-      if (tiradaElegida === 20) {
-        resBox.classList.add('natural-20');
-        critico = true;
-        detalleHTML += ' ¡CRÍTICO!';
-      } else if (tiradaElegida === 1) {
-        resBox.classList.add('natural-1');
-        pifia = true;
-        detalleHTML += ' ¡PIFIA!';
-      }
+      if (tiradaElegida === 20) { resBox.classList.add('natural-20'); critico = true; detalleHTML += ' ¡CRÍTICO!'; }
+      else if (tiradaElegida === 1) { resBox.classList.add('natural-1'); pifia = true; detalleHTML += ' ¡PIFIA!'; }
     }
-    
     resDetail.innerHTML = detalleHTML;
-    
     reproducirSonidoDado();
-
-    let textoHist = '';
     let badges = [];
-    
-    if(usarVentaja) badges.push('<span class="hist-badge ventaja">VENTAJA</span>');
-    if(usarDesventaja) badges.push('<span class="hist-badge desventaja">DESVENTAJA</span>');
+    if(usarVentaja) badges.push('<span class="hist-badge ventaja">↑ VENTAJA</span>');
+    if(usarDesventaja) badges.push('<span class="hist-badge desventaja">↓ DESVENTAJA</span>');
     if(critico) badges.push('<span class="hist-badge critico">CRÍTICO</span>');
     if(pifia) badges.push('<span class="hist-badge pifia">PIFIA</span>');
-    
+    let textoHist = '';
     if(usarVentaja || usarDesventaja) {
       const esVentaja = usarVentaja;
       const elegido = esVentaja ? Math.max(total, total2) : Math.min(total, total2);
@@ -1305,15 +1502,8 @@ function tirarDado() {
     } else {
       textoHist = `${cant}d${dadoActual} ${mod !== 0 ? (mod >= 0 ? '+' : '-') + Math.abs(mod) : ''} = ${totalFinal} (${tiradas.join(', ')})`;
     }
-
-    historialDados.unshift({
-      texto: textoHist,
-      badges: badges.join(''),
-      fecha: new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit', second:'2-digit'})
-    });
-    
+    historialDados.unshift({ texto: textoHist, badges: badges.join(''), fecha: new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit', second:'2-digit'}) });
     if (historialDados.length > 30) historialDados.pop();
-    
     renderHistorialDados();
     btnTirar.disabled = false;
   }, 600);
@@ -1324,45 +1514,26 @@ function tirarPorcentaje() {
   const resDetail = document.getElementById('dice-detail');
   const resBox = document.getElementById('dice-resultado');
   const btnPct = document.getElementById('btn-porcentaje');
-  
   btnPct.disabled = true;
   resBox.classList.add('rolling');
   resBox.classList.remove('natural-20', 'natural-1', 'con-ventaja', 'con-desventaja');
-  
   setTimeout(() => {
     const decenas = Math.floor(Math.random() * 10) * 10;
     const unidades = Math.floor(Math.random() * 10);
     const total = decenas + unidades;
     const final = total === 0 ? 100 : total;
-    
     resBox.classList.remove('rolling');
     resNum.textContent = final + '%';
-    
     let detalleTxt = `d100 [${String(decenas).padStart(2,'0')} + ${unidades}] = ${final}%`;
-    
-    if(final === 100) {
-      resBox.classList.add('natural-20');
-      detalleTxt += ' ¡MÁXIMO!';
-    } else if(final === 1) {
-      resBox.classList.add('natural-1');
-      detalleTxt += ' ¡MÍNIMO!';
-    }
-    
+    if(final === 100) { resBox.classList.add('natural-20'); detalleTxt += ' ¡MÁXIMO!'; }
+    else if(final === 1) { resBox.classList.add('natural-1'); detalleTxt += ' ¡MÍNIMO!'; }
     resDetail.textContent = detalleTxt;
     reproducirSonidoDado();
-    
     let badges = ['<span class="hist-badge porcentaje">%</span>'];
     if(final === 100) badges.push('<span class="hist-badge critico">MÁX</span>');
     if(final === 1) badges.push('<span class="hist-badge pifia">MÍN</span>');
-    
-    historialDados.unshift({
-      texto: `d100 (porcentaje) = ${final}%`,
-      badges: badges.join(''),
-      fecha: new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit', second:'2-digit'})
-    });
-    
+    historialDados.unshift({ texto: `d100 (porcentaje) = ${final}%`, badges: badges.join(''), fecha: new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit', second:'2-digit'}) });
     if (historialDados.length > 30) historialDados.pop();
-    
     renderHistorialDados();
     btnPct.disabled = false;
   }, 600);
@@ -1370,27 +1541,14 @@ function tirarPorcentaje() {
 
 function renderHistorialDados() {
   const cont = document.getElementById('lista-dados');
-  if (historialDados.length === 0) {
-    cont.innerHTML = '<li style="justify-content:center;color:var(--muted);font-style:italic">Sin tiradas todavía</li>';
-    return;
-  }
-  cont.innerHTML = historialDados.map(h => `
-    <li>
-      <span><small style="color:var(--muted)">${h.fecha}</small> ${h.texto} <span class="hist-badges">${h.badges || ''}</span></span>
-    </li>
-  `).join('');
+  if (historialDados.length === 0) { cont.innerHTML = '<li style="justify-content:center;color:var(--muted);font-style:italic">Sin tiradas todavía</li>'; return; }
+  cont.innerHTML = historialDados.map(h => `<li><span><small style="color:var(--muted)">${h.fecha}</small> ${h.texto} <span class="hist-badges">${h.badges || ''}</span></span></li>`).join('');
 }
 
 function exportarHistorialDados() {
-  if(historialDados.length === 0) {
-    alert('No hay tiradas para exportar.');
-    return;
-  }
+  if(historialDados.length === 0) { alert('No hay tiradas para exportar.'); return; }
   const lineas = historialDados.map(h => `[${h.fecha}] ${h.texto}`);
-  const txt = 'Historial de Tiradas - Diario de Campaña D&D 5e\n' +
-              'Exportado: ' + new Date().toLocaleString('es-ES') + '\n' +
-              '='.repeat(60) + '\n\n' +
-              lineas.join('\n');
+  const txt = 'Historial de Tiradas - Diario de Campaña D&D 5e\nExportado: ' + new Date().toLocaleString('es-ES') + '\n' + '='.repeat(60) + '\n\n' + lineas.join('\n');
   const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
