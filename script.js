@@ -361,8 +361,8 @@ function importar(ev){
 
       const reemplazar = confirm(
         '¿Cómo quieres importar esta campaña?\n\n' +
-        'Aceptar = REEMPLAZAR todos los personajes actuales.\n' +
-        'Cancelar = CANCELAR la importación (no se hará nada).'
+        'Aceptar = Reemplazar todos los personajes actuales.\n' +
+        'Cancelar = Cancelar la importación (no se hará nada).'
       );
 
       if (!reemplazar) {
