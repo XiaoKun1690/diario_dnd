@@ -4,14 +4,282 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diario de Campaña D&D 5e - Hoja Completa</title>
-  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root{
+      --bg:#121215; --panel:#1c1c21; --panel2:#232329; --border:#2e2e36;
+      --gold:#d4af37; --gold-light:#3a3420; --text:#e6e4e0; --muted:#8a877f;
+      --red:#c0392b; --green:#27ae60; --blue:#5a8fc5; --purple:#9b59b6;
+      --placeholder:#5c5a55; --focus-bg:#2a2a32;
+      --shadow:0 4px 12px rgba(0,0,0,0.3);
+      --shadow-hover:0 6px 16px rgba(0,0,0,0.4);
+    }
+    body.light{
+      --bg:#f4f1ea; --panel:#ffffff; --panel2:#faf8f4; --border:#e2ddd2;
+      --gold:#b8860b; --gold-light:#f0e6c8; --text:#2c2a26; --muted:#8a857c;
+      --red:#c0392b; --green:#27ae60; --blue:#3b6e9c; --purple:#7d3c98;
+      --placeholder:#b0aca2; --focus-bg:#ffffff;
+      --shadow:0 4px 12px rgba(0,0,0,0.08);
+      --shadow-hover:0 6px 16px rgba(0,0,0,0.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+      background:var(--bg); color:var(--text); min-height:100vh;
+      padding:20px; padding-bottom:80px; font-size:14px; line-height:1.5;
+      transition:background .3s, color .3s;
+    }
+    h1{ text-align:center; color:var(--gold); font-family:'Georgia',serif; font-size:1.6rem; letter-spacing:1.5px; margin:8px 0 4px; font-weight:600; text-shadow:0 2px 4px rgba(0,0,0,0.2); }
+    .subtitle{ text-align:center; color:var(--muted); font-size:.85rem; margin-bottom:25px; font-style:italic; }
+    .container{max-width:1100px;margin:0 auto;position:relative}
+
+    .theme-toggle{
+      position:fixed; bottom:20px; left:20px; width:46px; height:46px;
+      border-radius:50%; background:var(--panel); border:1px solid var(--border);
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+      padding:0; transition:.2s; z-index:100; box-shadow:var(--shadow);
+    }
+    .theme-toggle:hover{ border-color:var(--gold); transform:scale(1.1) rotate(15deg); box-shadow:var(--shadow-hover); }
+    .theme-toggle .icon{display:block; transition:.2s}
+
+    .tabs{ display:flex; gap:10px; margin-bottom:20px; justify-content:center; flex-wrap:wrap; }
+    .tab{
+      background:transparent; border:1px solid transparent; color:var(--muted);
+      padding:12px 20px; border-radius:10px; cursor:pointer; font-weight:500;
+      transition:.2s; display:flex; align-items:center; justify-content:center;
+    }
+    .tab:hover{color:var(--text); background:var(--panel2); transform:translateY(-2px);}
+    .tab:active{ transform:translateY(0); }
+    .tab.active{ background:var(--panel); color:var(--gold); border-color:var(--gold); font-weight:600; box-shadow:var(--shadow);}
+    .tab svg { stroke: currentColor; transition: stroke .2s; }
+
+    .card{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:18px 20px;
+      margin-bottom:18px;
+      box-shadow:var(--shadow);
+      transition:box-shadow .3s;
+    }
+    .card:hover { box-shadow:var(--shadow-hover); }
+    .card h2{ margin:0 0 12px; font-size:1rem; color:var(--gold); border-bottom:1px solid var(--border); padding-bottom:8px; font-family:'Georgia',serif; font-weight:600; letter-spacing:0.5px; }
+
+    label{ display:block; font-size:.78rem; color:var(--muted); margin:8px 0 4px; font-weight:600; text-transform:uppercase; letter-spacing:0.3px; }
+    input,textarea,select{
+      width:100%; padding:8px 12px; background:var(--panel2); border:1px solid var(--border);
+      border-radius:6px; color:var(--text); font-family:inherit; font-size:.9rem; transition:.2s;
+    }
+    input::placeholder,textarea::placeholder{ color:var(--placeholder); font-style:italic; }
+    input:focus,textarea:focus,select:focus{ outline:none; border-color:var(--gold); background:var(--focus-bg); box-shadow:0 0 0 2px rgba(212, 175, 55, 0.2); }
+    textarea{resize:vertical; min-height:60px}
+
+    .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .row3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px}
+    .row4{display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:12px}
+
+    button{
+      cursor:pointer; border:none; border-radius:6px; padding:8px 16px;
+      font-weight:600; font-size:.85rem; transition:.15s; font-family:inherit;
+      letter-spacing:0.3px;
+    }
+    button:active { transform:scale(0.97); }
+    .btn-gold{background:var(--gold); color:#121215; box-shadow:0 2px 4px rgba(212, 175, 55, 0.2);}
+    .btn-gold:hover{filter:brightness(1.1); box-shadow:0 4px 8px rgba(212, 175, 55, 0.4);}
+    .btn-red{background:transparent; color:var(--red); border:1px solid transparent}
+    .btn-red:hover{background:rgba(192,57,43,.15); border-color:rgba(192,57,43,.3)}
+    .btn-blue{background:var(--panel2); color:var(--blue); border:1px solid var(--border); font-weight:600}
+    .btn-blue:hover{border-color:var(--blue); background:rgba(90, 143, 197, 0.1);}
+    .btn-ghost{
+      background:transparent; color:var(--muted); border:1px solid var(--border);
+      display:inline-block; cursor:pointer; border-radius:6px; padding:8px 16px;
+      font-weight:600; font-size:.85rem; transition:.15s; font-family:inherit; text-align:center;
+      user-select: none;
+    }
+    .btn-ghost:hover{color:var(--text); border-color:var(--gold); background:var(--panel2); transform:translateY(-1px);}
+    .btn-ghost:active { transform:scale(0.97) translateY(0); }
+    .btn-ghost:focus{outline:none; box-shadow:none;}
+
+    .btn-ghost, .btn-gold, .btn-red, .btn-blue {
+      text-transform: none;
+    }
+
+    label.btn-ghost:active, label.btn-ghost:focus {
+      background:transparent;
+      color:var(--muted);
+      border-color:var(--border);
+    }
+    label.btn-ghost:hover {
+      color:var(--text); border-color:var(--gold); background:var(--panel2);
+    }
+
+    .btn-sm{padding:5px 12px; font-size:.78rem}
+    .actions{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; align-items:center}
+    .footer{display:flex; align-items:center; gap:10px; margin-top:10px}
+    #saved{color:var(--green); font-size:.8rem; margin-left:auto; font-weight:600;}
+
+    .char-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px}
+    .char-card{
+      background:var(--panel2); border:1px solid var(--border); border-radius:10px;
+      padding:16px; cursor:pointer; transition:.2s; position:relative;
+      box-shadow:0 2px 6px rgba(0,0,0,0.1);
+    }
+    .char-card:hover{border-color:var(--gold); transform:translateY(-3px); box-shadow:var(--shadow-hover);}
+    .char-card .del{position:absolute; top:8px; right:8px; padding:4px 8px; font-size:.75rem}
+    .char-card h3{margin:0 0 6px; color:var(--gold); font-size:1.1rem; padding-right:30px; font-family:'Georgia',serif; font-weight:600}
+    .char-card .cls{color:var(--muted); font-size:.85rem; margin-bottom:8px}
+    .char-card .coin{ display:inline-block; font-size:.75rem; background:var(--gold-light); color:var(--gold); border-radius:12px; padding:3px 10px; margin:2px 4px 0 0; font-weight:600; }
+    .char-card .hp{font-size:.85rem; margin-top:8px; color:var(--muted); font-weight:500;}
+
+    .char-header{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; min-height:20px}
+    .char-header h2{margin:0; border:none; padding:0; font-size:1.3rem; color:var(--gold); font-family:'Georgia',serif; min-height:1.4em; letter-spacing:0.5px;}
+
+    .detail-section{margin-top:20px}
+    .detail-section h3{
+      color:var(--gold); font-size:.95rem; margin:0 0 10px; border-bottom:2px solid var(--border);
+      padding-bottom:6px; font-family:'Georgia',serif; font-weight:600;
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+      letter-spacing:0.5px;
+    }
+    .detail-section h3 .total-peso{font-size:.8rem; color:var(--muted); font-family:'Segoe UI',sans-serif; font-weight:400; text-transform:none;}
+
+    .stats-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; margin-bottom:12px; }
+    .stat-box { background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center; transition:.2s; }
+    .stat-box:hover { border-color:var(--gold); }
+    .stat-box label { margin:0 0 4px; font-size:.7rem; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); }
+    .stat-box input { text-align:center; padding:6px; font-size:1.2rem; font-weight:bold; background:transparent; border:none; border-bottom:2px solid var(--border); border-radius:0; }
+    .stat-box input:focus { border-bottom-color:var(--gold); box-shadow:none; }
+    .stat-box .sub { font-size:1rem; color:var(--gold); font-weight:bold; margin-top:4px; display:block; }
+
+    .item-list{list-style:none; margin:0; padding:0}
+    .item-list li{
+      background:var(--panel2); border:1px solid var(--border); border-radius:8px;
+      padding:10px 14px; margin-bottom:8px; display:flex; justify-content:space-between;
+      align-items:flex-start; gap:10px; flex-wrap:wrap; transition:.2s;
+    }
+    .item-list li:hover { border-color:var(--muted); }
+    .item-list li .item-body{flex:1; min-width:140px}
+    .item-list li .item-name{font-size:.9rem; display:block}
+    .item-list li .item-name b{color:var(--text); font-weight:600}
+    .item-list li .item-meta{font-size:.78rem; color:var(--muted); display:block; margin-top:2px}
+    .item-list li .item-desc{ font-size:.8rem; color:var(--muted); font-style:italic; margin-top:6px; padding-top:6px; border-top:1px dashed var(--border); display:block; }
+    .item-list li .item-actions{display:flex; gap:6px; align-items:center}
+
+    .add-inline{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:flex-end; padding-top:12px; border-top:1px dashed var(--border); }
+    .add-inline .field-mini{flex:1; min-width:100px}
+    .add-inline .field-mini label{margin:0 0 3px; font-size:.72rem}
+    .add-inline input, .add-inline select{width:100%; font-size:.85rem; padding:6px 8px}
+    .add-inline .narrow{flex:0 0 80px; min-width:60px}
+    .add-inline .desc-field{flex:2 1 200px}
+
+    .empty{text-align:center; color:var(--muted); padding:30px; font-style:italic; font-size:.9rem}
+    .stats-note{font-size:.8rem; color:var(--muted); margin-top:10px; font-style:italic; line-height:1.4;}
+
+    .log-list { max-height: 250px; overflow-y: auto; font-size:.85rem; background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:0; margin:0; list-style:none; }
+    .log-list li { display:flex; justify-content:space-between; padding:10px 12px; border-bottom:1px solid var(--border); align-items:center; transition:background .15s; }
+    .log-list li:hover { background:rgba(255,255,255,0.02); }
+    .log-list li:last-child { border-bottom:none; }
+    .log-list .log-dmg { color:var(--red); font-weight:bold; font-size:.95rem; }
+    .log-list .log-heal { color:var(--green); font-weight:bold; font-size:.95rem; }
+    .log-list .btn-del-log { background:transparent; color:var(--muted); border:none; cursor:pointer; font-size:1rem; padding:2px 6px; border-radius:4px; transition:.15s; }
+    .log-list .btn-del-log:hover { color:var(--red); background:rgba(192,57,43,.15); }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .skill-item { display: flex; align-items: center; justify-content: space-between; background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; transition:.2s; }
+    .skill-item:hover { border-color:var(--muted); }
+    .skill-item label { margin: 0; font-size: 0.82rem; color: var(--text); flex: 1; text-transform:none; letter-spacing:0; }
+    .skill-item input { width: 55px; text-align: center; padding: 4px 6px; font-size: 0.9rem; font-weight:bold; background:transparent; border:none; border-bottom:1px solid var(--border); border-radius:0; }
+    .skill-item input:focus { border-bottom-color:var(--gold); box-shadow:none; }
+
+    .dice-controls { display:flex; flex-direction:column; gap:20px; margin-bottom:25px; }
+    .dice-buttons { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
+    .btn-dice {
+      background:var(--panel2); border:1px solid var(--border); color:var(--text);
+      padding:15px; font-size:1.2rem; border-radius:10px; font-weight:bold; transition:.2s;
+      box-shadow:0 2px 4px rgba(0,0,0,0.1);
+    }
+    .btn-dice:hover { border-color:var(--gold); transform:translateY(-3px); box-shadow:0 4px 8px rgba(0,0,0,0.2); }
+    .btn-dice:active { transform:translateY(0); }
+    .btn-dice.active { background:var(--gold); color:#121215; border-color:var(--gold); box-shadow:0 0 20px rgba(212, 175, 55, 0.4); transform:scale(1.05); }
+
+    .dice-inputs { display:flex; gap:15px; }
+    .dice-modifier { display:flex; align-items:center; gap:10px; background:var(--panel2); padding:12px 15px; border-radius:10px; border:1px solid var(--border); flex:1; }
+    .dice-modifier label { margin:0; white-space:nowrap; font-size:.8rem; }
+    .dice-modifier input { text-align:center; font-size:1.2rem; font-weight:bold; background:transparent; border:none; border-bottom:2px solid var(--border); border-radius:0; padding:4px; }
+    .dice-modifier input:focus { border-bottom-color:var(--gold); box-shadow:none; }
+    .btn-lanzar { padding:18px; font-size:1.3rem; font-weight:bold; text-transform:uppercase; letter-spacing:2px; border-radius:10px; width:100%; box-shadow:0 4px 12px rgba(212, 175, 55, 0.3); }
+    .btn-lanzar:hover { box-shadow:0 6px 20px rgba(212, 175, 55, 0.5); transform:translateY(-2px); }
+
+    .dice-resultado {
+      background:var(--panel2); border:2px solid var(--border); border-radius:16px;
+      padding:40px 20px; text-align:center; margin-bottom:25px; transition:.3s;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      min-height: 180px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+    }
+    .dice-resultado.rolling { border-color:var(--gold); background:rgba(212, 175, 55, 0.05); }
+    .dice-resultado.natural-20 { border-color:var(--green); box-shadow:0 0 30px rgba(39, 174, 96, 0.4), inset 0 0 20px rgba(39, 174, 96, 0.1); background:rgba(39, 174, 96, 0.05); }
+    .dice-resultado.natural-1 { border-color:var(--red); box-shadow:0 0 30px rgba(192, 57, 43, 0.4), inset 0 0 20px rgba(192, 57, 43, 0.1); background:rgba(192, 57, 43, 0.05); }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg) scale(1); opacity: 1; }
+      25% { transform: rotate(90deg) scale(1.2); opacity: 0.8; }
+      50% { transform: rotate(180deg) scale(0.8); opacity: 0.6; }
+      75% { transform: rotate(270deg) scale(1.1); opacity: 0.8; }
+      100% { transform: rotate(360deg) scale(1); opacity: 1; }
+    }
+    .dice-resultado.rolling .dice-num {
+      animation: spin 0.3s linear infinite;
+      color: var(--muted);
+    }
+    .dice-resultado.rolling .dice-detail {
+      opacity: 0.5;
+    }
+
+    .dice-num { font-size:5rem; font-weight:bold; color:var(--gold); line-height:1; margin-bottom:10px; font-family:'Georgia',serif; text-shadow:0 4px 8px rgba(0,0,0,0.2); }
+    .dice-detail { font-size:1rem; color:var(--muted); text-align:center; font-weight:500; }
+
+    .stats-scroll{ overflow-x:auto; border:1px solid var(--border); border-radius:8px; margin-top:10px; -webkit-overflow-scrolling:touch; }
+    .stats-scroll::-webkit-scrollbar{height:8px}
+    .stats-scroll::-webkit-scrollbar-track{background:var(--panel2); border-radius:0 0 8px 8px}
+    .stats-scroll::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px}
+    .stats-scroll::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+
+    .stats-table{width:100%; min-width:740px; border-collapse:collapse; font-size:.85rem}
+    .stats-table th, .stats-table td{ padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
+    .stats-table th{ color:var(--gold); font-family:'Georgia',serif; font-size:.78rem; text-transform:uppercase; letter-spacing:.5px; background:var(--panel2); font-weight:600; }
+    .stats-table tbody tr:hover{background:var(--panel2)}
+    .stats-table td.num{text-align:right; font-variant-numeric:tabular-nums}
+    .stats-table .rank{ display:inline-block; width:22px; height:22px; line-height:22px; text-align:center; border-radius:50%; background:var(--border); color:var(--muted); font-size:.75rem; font-weight:700; margin-right:6px; }
+    .stats-table .rank.gold{background:var(--gold); color:#121215; box-shadow:0 0 8px rgba(212, 175, 55, 0.5);}
+    .stats-table .rank.silver{background:#a8a8a8; color:#121215}
+    .stats-table .rank.bronze{background:#b87333; color:#fff}
+    .stats-table .total-dinero{color:var(--gold); font-weight:600}
+
+    .hidden{display:none}
+    .badge { display:inline-block; padding:3px 8px; border-radius:6px; font-size:.7rem; font-weight:bold; background:var(--purple); color:#fff; margin-left:6px; letter-spacing:0.5px; }
+    .badge-cantrip { background:var(--blue); }
+    .badge-level1 { background:var(--purple); }
+
+    @media (max-width:600px){
+      body{padding:12px; padding-bottom:80px}
+      .row3,.row4{grid-template-columns:1fr 1fr}
+      .stats-grid {grid-template-columns:repeat(3, 1fr);}
+      .add-inline .narrow{flex:1 1 45%}
+      .theme-toggle{bottom:14px; left:14px}
+      .skills-grid { grid-template-columns: 1fr; }
+      .dice-buttons { grid-template-columns:repeat(4, 1fr); gap:8px; }
+      .btn-dice { padding:10px; font-size:1rem; }
+      .dice-num { font-size:3.5rem; }
+      .dice-inputs { flex-direction:column; gap:12px; }
+      .tab { padding:10px 14px; }
+    }
+  </style>
 </head>
 <body>
 <div class="container">
   <h1>Diario de Campaña D&D 5e</h1>
   <p class="subtitle">Hoja de personaje completa, equipo y estadísticas</p>
 
-  <!-- PESTAÑAS CON ICONOS SVG -->
   <div class="tabs">
     <button class="tab active" data-tab="personajes" onclick="cambiarTab('personajes')" title="Personajes">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -27,7 +295,6 @@
     </button>
   </div>
 
-  <!-- ============ PERSONAJES ============ -->
   <div id="tab-personajes">
     <div id="vista-lista">
       <div class="actions">
@@ -52,7 +319,6 @@
           <h2 id="det-nombre"></h2>
         </div>
         
-        <!-- DATOS BÁSICOS -->
         <div class="row4" style="margin-top:10px">
           <div><label>Nombre</label><input id="det-nombre-input" placeholder="Ej: Kaelen Tormenta" oninput="actualizarPersonaje()"></div>
           <div><label>Clase</label><input id="det-clase" placeholder="Ej: Pícaro Arcano" oninput="actualizarPersonaje()"></div>
@@ -82,7 +348,6 @@
           <div><label>Retrato (URL o descripción)</label><input id="det-retrato" placeholder="Ej: https://..." oninput="actualizarPersonaje()"></div>
         </div>
 
-        <!-- ATRIBUTOS Y SALVACIONES -->
         <div class="detail-section">
           <h3>Atributos y Tiradas de Salvación</h3>
           <div class="stats-grid">
@@ -104,7 +369,6 @@
           </div>
         </div>
 
-        <!-- HABILIDADES -->
         <div class="detail-section">
           <h3>Habilidades (Skills)</h3>
           <div class="skills-grid">
@@ -129,7 +393,6 @@
           </div>
         </div>
 
-        <!-- VELOCIDAD, SENTIDOS Y CONDICIONES -->
         <div class="detail-section">
           <h3>Velocidad, Sentidos y Condiciones</h3>
           <div class="row4">
@@ -150,7 +413,6 @@
           </div>
         </div>
 
-        <!-- RASGOS Y ATRIBUTOS -->
         <div class="detail-section">
           <h3>Rasgos y Atributos (Features & Traits)</h3>
           <div class="row">
@@ -159,7 +421,6 @@
           </div>
         </div>
 
-        <!-- PERSONALIDAD Y TRASFONDO -->
         <div class="detail-section">
           <h3>Personalidad y Trasfondo</h3>
           <div class="row">
@@ -177,7 +438,6 @@
           <div style="margin-top:6px"><label>Historia de Trasfondo</label><textarea id="det-historia" placeholder="Escribe la historia de tu personaje..." oninput="actualizarPersonaje()" style="min-height:80px"></textarea></div>
         </div>
 
-        <!-- ALIADOS Y GRUPOS -->
         <div class="detail-section">
           <h3>Aliados y Grupos</h3>
           <div class="row">
@@ -186,7 +446,6 @@
           </div>
         </div>
 
-        <!-- DINERO -->
         <div class="detail-section">
           <h3>Dinero</h3>
           <div class="row3">
@@ -196,7 +455,6 @@
           </div>
         </div>
 
-        <!-- SIMBOLOS Y MARCAS -->
         <div class="detail-section">
           <h3>Símbolos y Marcas</h3>
           <ul id="lista-marcas" class="item-list"></ul>
@@ -212,7 +470,6 @@
           </div>
         </div>
 
-        <!-- INVENTARIO -->
         <div class="detail-section">
           <h3>Inventario <span class="total-peso" id="total-peso">Peso total: 0 kg / 0 lb</span></h3>
           <ul id="lista-inventario" class="item-list"></ul>
@@ -225,7 +482,6 @@
           </div>
         </div>
 
-        <!-- ARMAS -->
         <div class="detail-section">
           <h3>Armas</h3>
           <ul id="lista-armas" class="item-list"></ul>
@@ -240,7 +496,6 @@
           </div>
         </div>
 
-        <!-- HECHIZOS -->
         <div class="detail-section">
           <h3>Hechizos y Trucos</h3>
           <div class="row4" style="margin-bottom:10px">
@@ -264,7 +519,6 @@
           </div>
         </div>
 
-        <!-- REGISTRO DE DAÑO -->
         <div class="detail-section">
           <h3>Registro de Daño y Curación</h3>
           <div class="row2" style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
@@ -294,7 +548,6 @@
     </div>
   </div>
 
-  <!-- ============ ESTADÍSTICAS ============ -->
   <div id="tab-estadisticas" class="hidden">
     <div class="card">
       <h2>Tabla comparativa de personajes</h2>
@@ -306,7 +559,6 @@
     </div>
   </div>
 
-  <!-- ============ LANZADOR DE DADOS ============ -->
   <div id="tab-dados" class="hidden">
     <div class="card">
       <h2>🎲 Lanzador de Dados</h2>
@@ -353,7 +605,6 @@
     </div>
   </div>
 
-  <!-- ============ DATOS ============ -->
   <div id="tab-datos" class="hidden">
     <div class="card">
       <h2>Copia de seguridad</h2>
@@ -387,7 +638,6 @@
           <button class="btn-red" onclick="borrarTodo()">Borrar todos los datos</button>
         </div>
       </div>
-
     </div>
   </div>
 </div>
@@ -397,6 +647,529 @@
   <svg id="icon-moon" class="icon" viewBox="0 0 24 24" width="22" height="22" fill="#000" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
 </button>
 
-<script src="script.js"></script>
+<script>
+const KEY_TEMA = 'dnd_tema';
+function aplicarTema(tema){
+  const sol = document.getElementById('icon-sun'); const luna = document.getElementById('icon-moon');
+  if(tema === 'light'){ document.body.classList.add('light'); sol.style.display='none'; luna.style.display='block'; }
+  else { document.body.classList.remove('light'); luna.style.display='none'; sol.style.display='block'; }
+}
+function toggleTema(){
+  const esClaro = document.body.classList.contains('light'); const nuevo = esClaro ? 'dark' : 'light';
+  aplicarTema(nuevo); localStorage.setItem(KEY_TEMA, nuevo);
+}
+
+const KEY_PERSONAJES = 'dnd_personajes';
+function getPersonajes(){ try { return JSON.parse(localStorage.getItem(KEY_PERSONAJES)) || []; } catch(e){ return []; } }
+function setPersonajes(arr){ localStorage.setItem(KEY_PERSONAJES, JSON.stringify(arr)); }
+function esc(str){ if(str === undefined || str === null) return ''; return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function flash(msg, elId){
+  const el = document.getElementById(elId || 'saved'); if(!el) return;
+  el.textContent = msg; setTimeout(()=> el.textContent = '', 1800);
+}
+function totalEnOro(p){ return (Number(p.platino)||0)*10 + (Number(p.oro)||0) + (Number(p.plata)||0)/10; }
+function formatOro(valor){ return valor.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2}) + ' mo'; }
+
+function calcularModificadores(){
+  const attrs = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+  const mods = {};
+
+  attrs.forEach(attr => {
+    const val = parseInt(document.getElementById('det-' + attr).value) || 10;
+    const mod = Math.floor((val - 10) / 2);
+    mods[attr] = mod;
+    document.getElementById('mod-' + attr).textContent = (mod >= 0 ? '+' : '') + mod;
+  });
+
+  const prof = parseInt(document.getElementById('det-prof').value) || 0;
+
+  attrs.forEach(attr => {
+    const isProf = document.getElementById('prof-sav-' + attr).checked;
+    const total = mods[attr] + (isProf ? prof : 0);
+    document.getElementById('det-sav-' + attr).value = (total >= 0 ? '+' : '') + total;
+  });
+
+  const skills = {
+    acro: 'dex', anim: 'wis', arc: 'int', ath: 'str', dec: 'cha', his: 'int',
+    ins: 'wis', inti: 'cha', inv: 'int', med: 'wis', nat: 'int', per: 'wis',
+    act: 'cha', pers: 'cha', rel: 'int', sle: 'dex', ste: 'dex', sur: 'wis'
+  };
+
+  for (let skill in skills) {
+    const attr = skills[skill];
+    const isProf = document.getElementById('prof-skill-' + skill).checked;
+    const total = mods[attr] + (isProf ? prof : 0);
+    document.getElementById('det-skill-' + skill).value = (total >= 0 ? '+' : '') + total;
+  }
+}
+
+function cambiarTab(tab){
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+  ['personajes','estadisticas','dados','datos'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+  document.getElementById('tab-' + tab).classList.remove('hidden');
+  if(tab === 'personajes') renderListaPersonajes();
+  if(tab === 'estadisticas') renderEstadisticas();
+}
+
+let personajeActualId = null;
+
+function renderListaPersonajes(){
+  const cont = document.getElementById('lista-personajes'); const ps = getPersonajes();
+  if(ps.length === 0){ cont.innerHTML = '<div class="empty" style="grid-column:1/-1">No hay personajes aún.</div>'; return; }
+  cont.innerHTML = ps.map(p => {
+    const claseNivel = [p.clase, p.nivel ? 'Nv. ' + p.nivel : ''].filter(Boolean).join(' · ');
+    return `<div class="char-card" onclick="abrirPersonaje(${p.id})">
+      <button class="del btn-red btn-sm" onclick="event.stopPropagation(); eliminarPersonaje(${p.id})">✕</button>
+      <h3>${esc(p.nombre) || 'Sin nombre'}</h3>
+      <div class="cls">${esc(claseNivel) || 'Sin clase'}${p.raza ? ' · ' + esc(p.raza) : ''}</div>
+      <div><span class="coin">${p.platino||0} mpl</span><span class="coin">${p.oro||0} mo</span><span class="coin">${p.plata||0} mp</span></div>
+      <div class="hp">HP ${esc(p.hp) || '—'} · CA ${esc(p.ca) || '—'}</div>
+    </div>`;
+  }).join('');
+}
+
+function nuevoPersonaje(){
+  const p = {
+    id: Date.now(), nombre:'', clase:'', nivel:'', raza:'', hp:'', ca:'', notas:'',
+    alineamiento:'', iniciativa:'', prof:'', genero:'', edad:'', altura:'', peso:'', ojos:'', piel:'', pelo:'', retrato:'',
+    str:'', dex:'', con:'', int:'', wis:'', cha:'',
+    profSav:{ str:false, dex:false, con:false, int:false, wis:false, cha:false },
+    profSkills:{ acro:false, anim:false, arc:false, ath:false, dec:false, his:false, ins:false, inti:false, inv:false, med:false, nat:false, per:false, act:false, pers:false, rel:false, sle:false, ste:false, sur:false },
+    speed:'', fly:'', climb:'', swim:'', vision:'', condiciones:'', percepcion:'', inspiracion:'', agotamiento:'', sentidos:'',
+    rasgos:'', competencias:'', personalidad:'', ideal:'', vinculo:'', defecto:'', rasgoTrasfondo:'', baratija:'', historia:'',
+    aliados:'', grupos:'', spellAbil:'', spellAtk:'', spellDc:'', spellSlots:'',
+    danoHecho:0, danoRecibido:0, log:[], platino:0, oro:0, plata:0,
+    inventario:[], armas:[], hechizos:[], marcas:[]
+  };
+  const ps = getPersonajes(); ps.unshift(p); setPersonajes(ps); abrirPersonaje(p.id);
+}
+
+function cargarEjemplo(){
+  const p = {
+    id: Date.now(), nombre:'Kaelen Tormenta', clase:'Pícaro Arcano', nivel:3, raza:'Semielfo',
+    hp:'24/24', ca:'15', iniciativa:'+3', prof:'+2', genero:'Masculino', edad:'25', altura:'1.80m', peso:'75kg', ojos:'Verdes', piel:'Clara', pelo:'Negro', retrato:'',
+    notas:'Criminal buscando redención.', alineamiento:'Neutral',
+    str:10, dex:16, con:12, int:14, wis:10, cha:14,
+    profSav:{ str:false, dex:true, con:false, int:false, wis:false, cha:false },
+    profSkills:{ acro:true, anim:false, arc:true, ath:false, dec:true, his:true, ins:true, inti:false, inv:true, med:false, nat:false, per:true, act:false, pers:true, rel:false, sle:true, ste:true, sur:false },
+    speed:'30 ft.', fly:'', climb:'15 ft.', swim:'15 ft.', vision:'Visión en la oscuridad 60 ft.', condiciones:'', percepcion:'12', inspiracion:'No', agotamiento:'0', sentidos:'',
+    rasgos:'Ataque Furtivo (2d6), Acción Astuta, Mano de Mago Legendaria, Visión en la Oscuridad, Ascendencia Feérica.',
+    competencias:'Armaduras ligeras, Armas simples, Ballesta de mano, Espada larga, Estoque, Espada corta. Herramientas de ladrón. Idiomas: Común, Élfico, Jerga de Ladrones.',
+    personalidad:'Soy frío y calculador.', ideal:'Libertad.', vinculo:'Mi gremio es mi familia.', defecto:'No puedo resistirme a una buena joya.', rasgoTrasfondo:'Criminal: Contacto criminal', baratija:'Una moneda antigua de un reino olvidado', historia:'Crecí en las calles de la ciudad...',
+    aliados:'Lady Seraphine, El Gremio de Ladrones.', grupos:'Los Arcanos, La Guardia.',
+    spellAbil:'Inteligencia', spellAtk:'+4', spellDc:'12', spellSlots:'2/2',
+    danoHecho:18, danoRecibido:5,
+    log:[
+      { tipo:'hecho', cantidad:12, nota:'Ataque furtivo con espada corta', fecha:'10:30' },
+      { tipo:'recibido', cantidad:5, nota:'Golpe de goblin', fecha:'10:35' },
+      { tipo:'hecho', cantidad:6, nota:'Tajo de Viento', fecha:'10:40' }
+    ],
+    platino:0, oro:15, plata:30,
+    inventario:[ { nombre:'Cuerda (15 m)', cant:1, peso:5, desc:'Cáñamo' }, { nombre:'Raciones (5 días)', cant:5, peso:0.5, desc:'Comida seca' }, { nombre:'Herramientas de ladrón', cant:1, peso:0.5, desc:'Ganzúas' } ],
+    armas:[ { nombre:'Espada corta', dano:'1d6+3', rango:'Cuerpo', tipoDano:'Cortante', bonif:'+5', desc:'Finesse' }, { nombre:'Ballesta de mano', dano:'1d6+3', rango:'30/120', tipoDano:'Perforante', bonif:'+5', desc:'Recarga' } ],
+    hechizos:[
+      { nombre:'Mano de Mago', nivel:0, escuela:'Conjuración', tiempo:'1 acción', alcance:'30 pies', duracion:'1 minuto', componentes:'V, S', fuente:'Manual del Jugador', desc:'Mano espectral.' },
+      { nombre:'Golpe Verdadero', nivel:0, escuela:'Adivinación', tiempo:'1 acción', alcance:'30 pies', duracion:'Concentración, 1 asalto', componentes:'S', fuente:'Manual del Jugador', desc:'Ventaja en el siguiente ataque.' },
+      { nombre:'Tajo de Viento', nivel:0, escuela:'Conjuración', tiempo:'1 acción', alcance:'15 pies', duracion:'Instantáneo', componentes:'V, S', fuente:'Grimoire\'s Grimoire', desc:'1d8 cortante.' },
+      { nombre:'Armadura de Mago', nivel:1, escuela:'Abjuración', tiempo:'1 acción', alcance:'Toque', duracion:'8 horas', componentes:'V, S, M', fuente:'Manual del Jugador', desc:'CA base 13 + Des.' },
+      { nombre:'Asalto del Loto Negro', nivel:1, escuela:'Ilusión', tiempo:'Especial', alcance:'Personal', duracion:'1 minuto', componentes:'V, S, M', fuente:'Compendium', desc:'3 golpes con efectos.' },
+      { nombre:'Velo de Sombra', nivel:1, escuela:'Ilusión', tiempo:'1 acción', alcance:'Personal', duracion:'Concentración, 1 hora', componentes:'V, S', fuente:'Mirt\'s Guide', desc:'Ventaja en Sigilo.' }
+    ],
+    marcas:[ { icono:'🎭', nombre:'Tatuaje del Gremio', desc:'Símbolo del Gremio en el antebrazo.' } ]
+  };
+  const ps = getPersonajes(); ps.unshift(p); setPersonajes(ps); abrirPersonaje(p.id); flash('Personaje de ejemplo cargado');
+}
+
+function abrirPersonaje(id){
+  personajeActualId = id; const p = getPersonajes().find(x => x.id === id); if(!p) return;
+  document.getElementById('vista-lista').classList.add('hidden'); document.getElementById('vista-detalle').classList.remove('hidden');
+  
+  const campos = ['nombre-input','clase','nivel','raza','hp','ca','iniciativa','prof','genero','edad','altura','peso','ojos','piel','pelo','alineamiento','notas','retrato',
+                  'str','dex','con','int','wis','cha',
+                  'speed','fly','climb','swim','vision','percepcion','inspiracion','agotamiento','condiciones','sentidos',
+                  'rasgos','competencias','personalidad','ideal','vinculo','defecto','rasgo-trasfondo','baratija','historia',
+                  'aliados','grupos','spell-abil','spell-atk','spell-dc','spell-slots','dano-hecho','dano-recibido','platino','oro','plata'];
+  
+  campos.forEach(campo => {
+    const el = document.getElementById('det-' + campo);
+    if(el) {
+      let key = campo.replace('-input', '').replace(/-/g, '');
+      if(campo === 'rasgo-trasfondo') key = 'rasgoTrasfondo';
+      if(campo === 'spell-abil') key = 'spellAbil';
+      if(campo === 'spell-atk') key = 'spellAtk';
+      if(campo === 'spell-dc') key = 'spellDc';
+      if(campo === 'spell-slots') key = 'spellSlots';
+      if(campo === 'dano-hecho') key = 'danoHecho';
+      if(campo === 'dano-recibido') key = 'danoRecibido';
+      el.value = p[key] !== undefined ? p[key] : '';
+    }
+  });
+  document.getElementById('det-nombre').textContent = p.nombre || '';
+
+  if(p.profSav){
+    for(let key in p.profSav){
+      const el = document.getElementById('prof-sav-' + key);
+      if(el) el.checked = p.profSav[key];
+    }
+  }
+
+  if(p.profSkills){
+    for(let key in p.profSkills){
+      const el = document.getElementById('prof-skill-' + key);
+      if(el) el.checked = p.profSkills[key];
+    }
+  }
+
+  calcularModificadores();
+  renderItems('inventario'); renderItems('armas'); renderItems('hechizos'); renderItems('marcas'); renderLog();
+}
+
+function volverLista(){ personajeActualId = null; document.getElementById('vista-detalle').classList.add('hidden'); document.getElementById('vista-lista').classList.remove('hidden'); renderListaPersonajes(); }
+function borrarPersonajeActual(){ if(personajeActualId == null) return; if(!confirm('¿Eliminar este personaje?')) return; setPersonajes(getPersonajes().filter(p => p.id !== personajeActualId)); volverLista(); }
+function eliminarPersonaje(id){ if(!confirm('¿Eliminar este personaje?')) return; setPersonajes(getPersonajes().filter(p => p.id !== id)); renderListaPersonajes(); }
+
+function actualizarPersonaje(){
+  if(personajeActualId == null) return; const ps = getPersonajes(); const idx = ps.findIndex(p => p.id === personajeActualId); if(idx === -1) return;
+  const p = ps[idx];
+  
+  const campos = ['nombre-input','clase','nivel','raza','hp','ca','iniciativa','prof','genero','edad','altura','peso','ojos','piel','pelo','alineamiento','notas','retrato',
+                  'str','dex','con','int','wis','cha',
+                  'speed','fly','climb','swim','vision','percepcion','inspiracion','agotamiento','condiciones','sentidos',
+                  'rasgos','competencias','personalidad','ideal','vinculo','defecto','rasgo-trasfondo','baratija','historia',
+                  'aliados','grupos','spell-abil','spell-atk','spell-dc','spell-slots','platino','oro','plata'];
+
+  campos.forEach(campo => {
+    const el = document.getElementById('det-' + campo);
+    if(el) {
+      let key = campo.replace('-input', '').replace(/-/g, '');
+      if(campo === 'rasgo-trasfondo') key = 'rasgoTrasfondo';
+      if(campo === 'spell-abil') key = 'spellAbil';
+      if(campo === 'spell-atk') key = 'spellAtk';
+      if(campo === 'spell-dc') key = 'spellDc';
+      if(campo === 'spell-slots') key = 'spellSlots';
+      if(campo === 'nivel') p[key] = parseInt(el.value) || '';
+      else if(campo === 'platino' || campo === 'oro' || campo === 'plata') p[key] = parseInt(el.value) || 0;
+      else p[key] = el.value;
+    }
+  });
+
+  if(!p.profSav) p.profSav = {};
+  ['str','dex','con','int','wis','cha'].forEach(attr => {
+    p.profSav[attr] = document.getElementById('prof-sav-' + attr).checked;
+  });
+
+  if(!p.profSkills) p.profSkills = {};
+  ['acro','anim','arc','ath','dec','his','ins','inti','inv','med','nat','per','act','pers','rel','sle','ste','sur'].forEach(skill => {
+    p.profSkills[skill] = document.getElementById('prof-skill-' + skill).checked;
+  });
+
+  ps[idx] = p; setPersonajes(ps); document.getElementById('det-nombre').textContent = p.nombre || ''; flash('Guardado');
+}
+
+function agregarLog(){
+  if(personajeActualId == null) return; const ps = getPersonajes(); const idx = ps.findIndex(p => p.id === personajeActualId); if(idx === -1) return;
+  const tipo = document.getElementById('log-tipo').value; const cantidad = parseInt(document.getElementById('log-cantidad').value); const nota = document.getElementById('log-nota').value.trim();
+  if(!cantidad || cantidad <= 0) return;
+  const p = ps[idx]; if(!p.log) p.log = [];
+  p.log.unshift({ tipo, cantidad, nota, fecha: new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit'}) });
+  if(tipo === 'hecho') p.danoHecho = (p.danoHecho || 0) + cantidad;
+  if(tipo === 'recibido') p.danoRecibido = (p.danoRecibido || 0) + cantidad;
+  ps[idx] = p; setPersonajes(ps);
+  document.getElementById('log-cantidad').value = ''; document.getElementById('log-nota').value = '';
+  document.getElementById('det-dano-hecho').value = p.danoHecho || 0; document.getElementById('det-dano-recibido').value = p.danoRecibido || 0;
+  renderLog(); flash('Registrado');
+}
+
+function eliminarEntradaLog(index){
+  if(personajeActualId == null) return; const ps = getPersonajes(); const idx = ps.findIndex(p => p.id === personajeActualId); if(idx === -1) return;
+  const p = ps[idx]; const entrada = p.log[index];
+  if(entrada){
+    if(entrada.tipo === 'hecho') p.danoHecho = Math.max(0, (p.danoHecho || 0) - entrada.cantidad);
+    if(entrada.tipo === 'recibido') p.danoRecibido = Math.max(0, (p.danoRecibido || 0) - entrada.cantidad);
+  }
+  p.log.splice(index, 1); ps[idx] = p; setPersonajes(ps);
+  document.getElementById('det-dano-hecho').value = p.danoHecho || 0; document.getElementById('det-dano-recibido').value = p.danoRecibido || 0;
+  renderLog(); flash('Entrada eliminada');
+}
+
+function renderLog(){
+  const cont = document.getElementById('lista-log'); const p = getPersonajes().find(x => x.id === personajeActualId);
+  if(!p || !p.log || p.log.length === 0){ cont.innerHTML = '<li style="justify-content:center;color:var(--muted);font-style:italic;padding:10px">Sin registros recientes</li>'; return; }
+  cont.innerHTML = p.log.map((l, i) => {
+    let prefix = ''; let cls = '';
+    if(l.tipo === 'hecho') { prefix = '⚔️ Realizado'; cls = 'log-dmg'; }
+    if(l.tipo === 'recibido') { prefix = '🛡️ Recibido'; cls = 'log-dmg'; }
+    if(l.tipo === 'curado') { prefix = '💚 Curación'; cls = 'log-heal'; }
+    return `<li><span><small style="color:var(--muted)">${l.fecha}</small> ${prefix} ${l.nota ? '- ' + esc(l.nota) : ''}</span><div style="display:flex; align-items:center; gap:8px;"><span class="${cls}">${l.tipo === 'curado' ? '+' : '-'}${l.cantidad}</span><button class="btn-del-log" onclick="eliminarEntradaLog(${i})" title="Eliminar entrada">✕</button></div></li>`;
+  }).join('');
+}
+
+function getItemLista(tipo){ const p = getPersonajes().find(x => x.id === personajeActualId); if(!p) return []; return p[tipo] || []; }
+function setItemLista(tipo, arr){ const ps = getPersonajes(); const idx = ps.findIndex(p => p.id === personajeActualId); if(idx === -1) return; ps[idx][tipo] = arr; setPersonajes(ps); }
+function calcularPesoTotal(){ const items = getItemLista('inventario'); return items.reduce((sum, it) => { const cant = Number(it.cant) || 1; const peso = Number(it.peso) || 0; return sum + cant * peso; }, 0); }
+
+function renderItems(tipo){
+  const cont = document.getElementById('lista-' + tipo); const items = getItemLista(tipo);
+  if(!items || items.length === 0){ cont.innerHTML = '<li style="justify-content:center;color:var(--muted);font-style:italic">Vacío</li>'; }
+  else {
+    cont.innerHTML = items.map((it, i) => {
+      let meta = '';
+      if(tipo === 'inventario'){ const partes = []; if(it.cant) partes.push(`×${esc(it.cant)}`); if(it.peso) { const lb = (it.peso * 2.20462).toFixed(1); partes.push(`${esc(it.peso)} kg / ${lb} lb por ud`); } if(partes.length) meta = `<span class="item-meta">${partes.join(' · ')}</span>`; }
+      if(tipo === 'armas'){ const partes = []; if(it.dano) partes.push(`Daño: ${esc(it.dano)}`); if(it.rango) partes.push(`Rango: ${esc(it.rango)}`); if(it.tipoDano) partes.push(`Tipo: ${esc(it.tipoDano)}`); if(it.bonif) partes.push(`Ataque: ${esc(it.bonif)}`); if(partes.length) meta = `<span class="item-meta">${partes.join(' · ')}</span>`; }
+      if(tipo === 'hechizos'){ const partes = []; if(it.nivel) partes.push(it.nivel == 0 ? 'Truco' : `Nivel ${esc(it.nivel)}`); if(it.escuela) partes.push(esc(it.escuela)); if(it.tiempo) partes.push(`Tiempo: ${esc(it.tiempo)}`); if(it.alcance) partes.push(`Alcance: ${esc(it.alcance)}`); if(it.duracion) partes.push(`Duración: ${esc(it.duracion)}`); if(it.componentes) partes.push(`Comp: ${esc(it.componentes)}`); if(it.fuente) partes.push(`Fuente: ${esc(it.fuente)}`); if(partes.length) meta = `<span class="item-meta">${partes.join(' · ')}</span>`; }
+      if(tipo === 'marcas'){ meta = `<span class="item-meta">${esc(it.desc)}</span>`; }
+
+      const desc = (it.desc && tipo !== 'marcas') ? `<span class="item-desc">${esc(it.desc)}</span>` : '';
+      let nombreDisplay = esc(it.nombre);
+      if(tipo === 'marcas') nombreDisplay = `<span style="font-size:1.2rem; margin-right:5px">${esc(it.icono)}</span> ${esc(it.nombre)}`;
+      if(tipo === 'hechizos' && it.nivel == 0) nombreDisplay += ' <span class="badge badge-cantrip">Truco</span>';
+      else if(tipo === 'hechizos' && it.nivel == 1) nombreDisplay += ' <span class="badge badge-level1">Nv 1</span>';
+
+      return `<li><div class="item-body"><span class="item-name"><b>${nombreDisplay}</b></span>${meta}${desc}</div><div class="item-actions"><button class="btn-red btn-sm" onclick="eliminarItem('${tipo}', ${i})">✕</button></div></li>`;
+    }).join('');
+  }
+  if(tipo === 'inventario'){ const totalKg = calcularPesoTotal(); const totalLb = totalKg * 2.20462; document.getElementById('total-peso').textContent = 'Peso total: ' + totalKg.toLocaleString('es-ES', {maximumFractionDigits:2}) + ' kg / ' + totalLb.toLocaleString('es-ES', {maximumFractionDigits:2}) + ' lb'; }
+}
+
+function agregarItem(tipo){
+  if(personajeActualId == null) return; let nombre; const extra = {};
+  if(tipo === 'inventario'){ nombre = document.getElementById('inv-nombre').value.trim(); if(!nombre) return; extra.cant = parseInt(document.getElementById('inv-cant').value) || 1; extra.peso = parseFloat(document.getElementById('inv-peso').value) || 0; extra.desc = document.getElementById('inv-desc').value.trim(); ['inv-nombre','inv-desc'].forEach(id => document.getElementById(id).value = ''); document.getElementById('inv-cant').value = 1; document.getElementById('inv-peso').value = ''; }
+  else if(tipo === 'armas'){ nombre = document.getElementById('arma-nombre').value.trim(); if(!nombre) return; extra.dano = document.getElementById('arma-dano').value.trim(); extra.rango = document.getElementById('arma-rango').value.trim(); extra.tipoDano = document.getElementById('arma-tipo').value.trim(); extra.bonif = document.getElementById('arma-bonif').value.trim(); extra.desc = document.getElementById('arma-desc').value.trim(); ['arma-nombre','arma-dano','arma-rango','arma-tipo','arma-bonif','arma-desc'].forEach(id => document.getElementById(id).value = ''); }
+  else if(tipo === 'hechizos'){ nombre = document.getElementById('hechizo-nombre').value.trim(); if(!nombre) return; extra.nivel = document.getElementById('hechizo-nivel').value.trim(); extra.escuela = document.getElementById('hechizo-escuela').value.trim(); extra.tiempo = document.getElementById('hechizo-tiempo').value.trim(); extra.alcance = document.getElementById('hechizo-alcance').value.trim(); extra.duracion = document.getElementById('hechizo-duracion').value.trim(); extra.componentes = document.getElementById('hechizo-componentes').value.trim(); extra.fuente = document.getElementById('hechizo-fuente').value.trim(); extra.desc = document.getElementById('hechizo-desc').value.trim(); ['hechizo-nombre','hechizo-nivel','hechizo-escuela','hechizo-tiempo','hechizo-alcance','hechizo-duracion','hechizo-componentes','hechizo-fuente','hechizo-desc'].forEach(id => document.getElementById(id).value = ''); }
+  else if(tipo === 'marcas'){ const select = document.getElementById('marca-icono'); extra.icono = select.value; nombre = document.getElementById('marca-nombre').value.trim(); if(!nombre) return; extra.desc = document.getElementById('marca-desc').value.trim(); ['marca-nombre','marca-desc'].forEach(id => document.getElementById(id).value = ''); }
+  const arr = getItemLista(tipo).slice(); arr.push({ nombre, ...extra }); setItemLista(tipo, arr); renderItems(tipo); flash('Añadido');
+}
+
+function eliminarItem(tipo, index){ const arr = getItemLista(tipo).slice(); arr.splice(index, 1); setItemLista(tipo, arr); renderItems(tipo); }
+
+function renderEstadisticas(){
+  const cont = document.getElementById('tabla-stats'); const ps = getPersonajes();
+  if(ps.length === 0){ cont.innerHTML = '<div class="empty">No hay personajes para comparar todavía.</div>'; return; }
+  const filas = ps.map(p => ({ id: p.id, nombre: p.nombre || 'Sin nombre', clase: p.clase || '', nivel: p.nivel || '', dinero: totalEnOro(p), danoHecho: Number(p.danoHecho) || 0, danoRecibido: Number(p.danoRecibido) || 0, armas: (p.armas || []).length, hechizos: (p.hechizos || []).length }));
+  function rankear(arr, key){ const ordenados = [...arr].sort((a,b) => b[key]-a[key]); const mapa = {}; ordenados.forEach((f, i) => { mapa[f.id] = i + 1; }); return mapa; }
+  const rankDinero = rankear(filas, 'dinero'); const rankHecho = rankear(filas, 'danoHecho'); const rankRecibido = rankear(filas, 'danoRecibido');
+  const mediaDinero = filas.reduce((s,f)=>s+f.dinero,0)/filas.length; const mediaHecho = filas.reduce((s,f)=>s+f.danoHecho,0)/filas.length; const mediaRecibido = filas.reduce((s,f)=>s+f.danoRecibido,0)/filas.length;
+  function rankBadge(n){ if(n === 1) return '<span class="rank gold">1</span>'; if(n === 2) return '<span class="rank silver">2</span>'; if(n === 3) return '<span class="rank bronze">3</span>'; return `<span class="rank">${n}</span>`; }
+  const filasOrdenadas = [...filas].sort((a,b) => b.dinero - a.dinero);
+  const filasHTML = filasOrdenadas.map(f => {
+    const claseNivel = [f.clase, f.nivel ? 'Nv. ' + f.nivel : ''].filter(Boolean).join(' · ');
+    return `<tr><td>${esc(f.nombre)}${claseNivel ? ` <small style="color:var(--muted)">(${esc(claseNivel)})</small>` : ''}</td><td class="num">${rankBadge(rankDinero[f.id])}<span class="total-dinero">${formatOro(f.dinero)}</span></td><td class="num">${rankBadge(rankHecho[f.id])} ${f.danoHecho}</td><td class="num">${rankBadge(rankRecibido[f.id])} ${f.danoRecibido}</td><td class="num">${f.armas}</td><td class="num">${f.hechizos}</td></tr>`;
+  }).join('');
+  cont.innerHTML = `<div class="stats-scroll"><table class="stats-table"><thead><tr><th>Personaje</th><th style="text-align:right">Dinero total (mo)</th><th style="text-align:right">Daño realizado</th><th style="text-align:right">Daño recibido</th><th style="text-align:right">Armas</th><th style="text-align:right">Hechizos</th></tr></thead><tbody>${filasHTML}</tbody><tfoot><tr style="border-top:2px solid var(--gold)"><td style="font-weight:700;color:var(--gold)">Media del grupo</td><td class="num" style="font-weight:700">${formatOro(mediaDinero)}</td><td class="num" style="font-weight:700">${mediaHecho.toFixed(1)}</td><td class="num" style="font-weight:700">${mediaRecibido.toFixed(1)}</td><td class="num">—</td><td class="num">—</td></tr></tfoot></table></div>`;
+}
+
+function exportar(){ const data = { personajes: getPersonajes(), exportado: new Date().toISOString() }; const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'campana_dnd_' + new Date().toISOString().slice(0,10) + '.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); }
+
+function importar(ev){ 
+  const file = ev.target.files[0]; 
+  if(!file){ return; } 
+  
+  const reader = new FileReader(); 
+  reader.onload = e => { 
+    try { 
+      const data = JSON.parse(e.target.result); 
+      
+      if (!data || !Array.isArray(data.personajes)) {
+        throw new Error('El archivo no es una campaña válida. Asegúrate de que sea un archivo exportado desde el botón "Exportar Campaña" (debe contener una lista de personajes).');
+      }
+      
+      const persImport = data.personajes;
+      
+      if (persImport.length === 0) {
+        throw new Error('El archivo de campaña está vacío.');
+      }
+
+      const reemplazar = confirm(
+        '¿Cómo quieres importar esta campaña?\n\n' +
+        'Aceptar = Reemplazar todos los personajes actuales.\n' +
+        'Cancelar = Cancelar la importación (no se hará nada).'
+      );
+
+      if (!reemplazar) {
+        ev.target.value = '';
+        return; 
+      }
+
+      setPersonajes(persImport); 
+      renderListaPersonajes(); 
+      alert('Campaña importada correctamente. Se han cargado ' + persImport.length + ' personaje/s.'); 
+      
+    } catch(err){ 
+      alert('Error al importar: ' + err.message); 
+    } 
+    
+    ev.target.value = ''; 
+  }; 
+  reader.readAsText(file); 
+}
+
+function borrarTodo(){ if(!confirm('¿Borrar TODOS los personajes? Esta acción no se puede deshacer.')) return; localStorage.removeItem(KEY_PERSONAJES); volverLista(); renderEstadisticas(); }
+
+function exportarPersonajeIndividual() {
+  if (personajeActualId == null) return;
+  const p = getPersonajes().find(x => x.id === personajeActualId);
+  if (!p) return;
+  
+  const blob = new Blob([JSON.stringify(p, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'pj_' + (p.nombre ? p.nombre.replace(/\s+/g, '_') : 'sin_nombre') + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  flash('PJ exportado');
+}
+
+function importarPersonajeIndividual(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const p = JSON.parse(e.target.result);
+      
+      if (!p || p.id === undefined || p.nombre === undefined || p.personajes !== undefined) {
+        throw new Error('El archivo no parece ser un personaje válido. Asegúrate de que sea un archivo exportado con "Exportar este PJ".');
+      }
+      
+      const nuevoP = { ...p, id: Date.now() };
+      
+      const ps = getPersonajes();
+      ps.unshift(nuevoP);
+      setPersonajes(ps);
+      
+      alert('Personaje importado correctamente.');
+      volverLista();
+    } catch(err) {
+      alert('Error al importar el personaje: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+
+function reproducirSonidoDado() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    
+    const ctx = new AudioContext();
+    const osc = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+    
+    osc.connect(gainNode);
+    gainNode.connect(ctx.destination);
+    
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(150, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.1);
+    
+    gainNode.gain.setValueAtTime(0.3, ctx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+    
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.1);
+  } catch(e) {
+    console.log('Audio no soportado');
+  }
+}
+
+let dadoActual = 20;
+let historialDados = [];
+
+function seleccionarDado(caras) {
+  dadoActual = caras;
+  document.querySelectorAll('.btn-dice').forEach(btn => {
+    btn.classList.remove('active');
+    if(parseInt(btn.dataset.caras) === caras) {
+      btn.classList.add('active');
+    }
+  });
+}
+
+function tirarDado() {
+  const cant = parseInt(document.getElementById('dice-cant').value) || 1;
+  const mod = parseInt(document.getElementById('dice-mod').value) || 0;
+  
+  const resNum = document.getElementById('dice-num');
+  const resDetail = document.getElementById('dice-detail');
+  const resBox = document.getElementById('dice-resultado');
+  const btnTirar = document.getElementById('btn-tirar');
+  
+  btnTirar.disabled = true;
+  resBox.classList.add('rolling');
+  resBox.classList.remove('natural-20', 'natural-1');
+  
+  setTimeout(() => {
+    let total = 0;
+    let tiradas = [];
+    
+    for(let i=0; i<cant; i++) {
+      const t = Math.floor(Math.random() * dadoActual) + 1;
+      tiradas.push(t);
+      total += t;
+    }
+    
+    const totalFinal = total + mod;
+    
+    resBox.classList.remove('rolling');
+    resNum.textContent = totalFinal;
+    
+    let detalleTexto = `${cant}d${dadoActual} [${tiradas.join(', ')}]`;
+    if (mod !== 0) detalleTexto += ` ${mod >= 0 ? '+' : '-'} ${Math.abs(mod)}`;
+    
+    if (dadoActual === 20 && cant === 1) {
+      if (tiradas[0] === 20) {
+        resBox.classList.add('natural-20');
+        detalleTexto += ' ¡CRÍTICO!';
+      } else if (tiradas[0] === 1) {
+        resBox.classList.add('natural-1');
+        detalleTexto += ' ¡PIFIA!';
+      }
+    }
+    
+    resDetail.textContent = detalleTexto;
+    
+    reproducirSonidoDado();
+
+    historialDados.unshift({
+      texto: `${cant}d${dadoActual} ${mod !== 0 ? (mod >= 0 ? '+' : '-') + Math.abs(mod) : ''} = ${totalFinal} (${tiradas.join(', ')})`,
+      fecha: new Date().toLocaleTimeString('es-ES', {hour: '2-digit', minute:'2-digit', second:'2-digit'})
+    });
+    
+    if (historialDados.length > 30) historialDados.pop();
+    
+    renderHistorialDados();
+    btnTirar.disabled = false;
+  }, 600);
+}
+
+function renderHistorialDados() {
+  const cont = document.getElementById('lista-dados');
+  if (historialDados.length === 0) {
+    cont.innerHTML = '<li style="justify-content:center;color:var(--muted);font-style:italic">Sin tiradas todavía</li>';
+    return;
+  }
+  cont.innerHTML = historialDados.map(h => `
+    <li>
+      <span><small style="color:var(--muted)">${h.fecha}</small> ${h.texto}</span>
+    </li>
+  `).join('');
+}
+
+function borrarHistorialDados() {
+  if(!confirm('¿Borrar todo el historial de tiradas?')) return;
+  historialDados = [];
+  renderHistorialDados();
+}
+
+(function initTema(){ const temaGuardado = localStorage.getItem(KEY_TEMA); aplicarTema(temaGuardado === 'light' ? 'light' : 'dark'); })();
+renderListaPersonajes();
+renderHistorialDados();
+</script>
 </body>
 </html>
