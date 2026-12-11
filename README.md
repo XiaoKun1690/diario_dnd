@@ -20,3 +20,40 @@ Hoja de personaje completa, gestor de equipo y herramientas de mesa para tus par
 
 ### Online
 Accede directamente desde GitHub Pages:
+
+https://github.com/XiaoKun1690/diario_dnd
+### Instalar como app en el móvil
+1. Abre la URL en **Chrome** (Android) o **Safari** (iOS).
+2. Toca el menú → **"Instalar aplicación"** o **"Añadir a pantalla de inicio"**.
+3. Se creará un icono. Al abrirlo funciona a pantalla completa y **sin conexión** (tras la primera carga).
+
+### Local
+1. Descarga o clona el repositorio.
+2. Sírvelo con cualquier servidor local (Live Server, `python -m http.server`, etc.).
+3. Abre `http://localhost:PUERTO`.
+
+> El Service Worker requiere `localhost` o HTTPS para funcionar.
+
+## 🛠️ Tecnologías
+
+- HTML5, CSS3 y JavaScript vanilla (sin dependencias).
+- `localStorage` para persistencia de datos.
+- Service Worker + Web App Manifest para PWA.
+- Web Audio API para el sonido de los dados.
+- Iconos SVG inline.
+
+## 📱 Compatibilidad
+
+Probado en Chrome, Edge, Firefox y Safari (escritorio y móvil). Requiere un navegador moderno con soporte de ES6, `localStorage` y Service Workers.
+
+## 🤝 Contribuir
+
+Las sugerencias, mejoras y reportes de bugs son bienvenidos. Abre un *issue* o envía un *pull request*.
+
+## 📜 Licencia
+
+Este proyecto está bajo la licencia MIT. Consulta el archivo `LICENSE` para más detalles.
+
+---
+
+Hecho con ❤️ para jugadores de D&D.
